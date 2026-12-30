@@ -53,6 +53,12 @@
   .kaart { background: var(--kaart); border: 1px solid var(--lijn); border-radius: var(--rand); padding: var(--ruimte); margin-bottom: 12px; }
 
   /* Kcal-balk */
+  .meter { display: grid; justify-items: center; gap: 6px; padding-top: 20px; }
+  .meter svg { display: block; }
+  .meter-getal { font-size: 40px; font-weight: 700; fill: var(--tekst); font-variant-numeric: tabular-nums; }
+  .meter-label { font-size: 15px; fill: var(--zacht); }
+  .meter-tekst { font-size: 16px; color: var(--zacht); text-align: center; }
+  .meter-tekst.over { color: var(--oranje); font-weight: 600; }
   .kcal-rij { display: flex; justify-content: space-between; align-items: baseline; }
   .kcal-groot { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
   .balk { height: 12px; border-radius: 6px; background: var(--lijn); overflow: hidden; margin: 10px 0 8px; }
@@ -264,7 +270,7 @@ function gegetenKcal(d, wie = S.persoon) {
       if (maal) tot += kcalMaal(maal, pi);
     } else if (m.status === "anders") tot += Number(m.kcal) || 0;
   }
-  return tot;
+  return Math.round(tot);
 }
 function sportDezeWeek(maandag, id, wie = S.persoon) {
   let n = 0;
@@ -316,10 +322,16 @@ function vandaagScherm() {
 
   // Kcal
   const gegeten = gegetenKcal(d), doel = p.doel, pct = Math.min(100, (gegeten / doel) * 100);
-  html += `<div class="kaart">
-      <div class="kcal-rij"><span class="kcal-groot">${getal(gegeten)}</span><span class="sub">van ${getal(doel)} kcal</span></div>
-      <div class="balk ${gegeten > doel ? "over" : ""}"><div style="width:${pct}%"></div></div>
-      <div class="sub">${gegeten > doel ? "Je zit " + getal(gegeten - doel) + " kcal boven je doel. Geeft niks, morgen weer." : "Nog " + getal(doel - gegeten) + " kcal over vandaag."}</div>
+  const R = 84, OMTREK = 2 * Math.PI * R, over = gegeten > doel;
+  html += `<div class="kaart meter">
+      <svg viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="${getal(gegeten)} van ${getal(doel)} kcal">
+        <circle cx="100" cy="100" r="${R}" fill="none" stroke="var(--lijn)" stroke-width="18"/>
+        <circle cx="100" cy="100" r="${R}" fill="none" stroke="${over ? "var(--oranje)" : "var(--accent)"}" stroke-width="18" stroke-linecap="round"
+          stroke-dasharray="${OMTREK}" stroke-dashoffset="${gegeten > 0 ? OMTREK * (1 - pct / 100) : OMTREK}" transform="rotate(-90 100 100)" style="transition:stroke-dashoffset .5s"/>
+        <text x="100" y="98" text-anchor="middle" class="meter-getal">${getal(gegeten)}</text>
+        <text x="100" y="126" text-anchor="middle" class="meter-label">van ${getal(doel)} kcal</text>
+      </svg>
+      <div class="meter-tekst ${over ? "over" : ""}">${over ? "Je zit " + getal(gegeten - doel) + " kcal boven je doel. Geeft niks, morgen weer." : "Nog " + getal(doel - gegeten) + " kcal over vandaag"}</div>
     </div>`;
 
   // Zondag: dag kiezen

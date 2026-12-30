@@ -1,5 +1,5 @@
 // Verhoog VERSIE bij elke wijziging, anders houden telefoons de oude versie.
-const VERSIE = "samenfit-3";
+const VERSIE = "samenfit-4";
 const BESTANDEN = ["./", "index.html", "data.json", "manifest.webmanifest", "icoon-180.png", "icoon-192.png", "icoon-512.png"];
 self.addEventListener("install", (e) => { e.waitUntil(caches.open(VERSIE).then((c) => c.addAll(BESTANDEN))); self.skipWaiting(); });
 self.addEventListener("activate", (e) => {
