@@ -1,0 +1,1070 @@
+{
+ "versie": 1,
+ "personen": {
+  "ilse": {
+   "naam": "Ilse",
+   "doel": 1600,
+   "kleur": "#c2417a",
+   "sport": [
+    {
+     "id": "lopen",
+     "naam": "Lopen",
+     "uitleg": "'s middags of 's avonds",
+     "perWeek": 4
+    }
+   ],
+   "tijden": {
+    "werkdag": {
+     "ontbijt": "07:30",
+     "tussen1": "10:00",
+     "lunch": "12:30",
+     "tussen2": "15:30",
+     "avond": "18:00",
+     "snack": "20:30"
+    },
+    "weekend": {
+     "ontbijt": "08:30",
+     "tussen1": "10:30",
+     "lunch": "12:30",
+     "tussen2": "15:30",
+     "avond": "18:00",
+     "snack": "20:30"
+    }
+   }
+  },
+  "richard": {
+   "naam": "Richard",
+   "doel": 1900,
+   "kleur": "#2f6fb5",
+   "sport": [
+    {
+     "id": "ochtendloop",
+     "naam": "Ochtendloop, 60 min",
+     "uitleg": "voor je werk",
+     "perWeek": 4
+    },
+    {
+     "id": "metilse",
+     "naam": "Lopen met Ilse",
+     "uitleg": "'s middags of 's avonds",
+     "perWeek": 2
+    }
+   ],
+   "tijden": {
+    "werkdag": {
+     "ontbijt": "09:30",
+     "tussen1": "09:30",
+     "lunch": "12:00",
+     "tussen2": "14:30",
+     "avond": "18:00",
+     "snack": "20:30"
+    },
+    "weekend": {
+     "ontbijt": "08:30",
+     "tussen1": "10:30",
+     "lunch": "12:30",
+     "tussen2": "15:30",
+     "avond": "18:00",
+     "snack": "20:30"
+    }
+   },
+   "samen": {
+    "werkdag": {
+     "tussen1": "ontbijt"
+    }
+   }
+  },
+  "tim": {
+   "naam": "Tim",
+   "doel": 2400,
+   "kleur": "#2e8a57",
+   "sport": [
+    {
+     "id": "sportschool",
+     "naam": "Sportschool",
+     "uitleg": "'s avonds",
+     "perWeek": 2
+    },
+    {
+     "id": "schoolsport",
+     "naam": "Sport op school",
+     "uitleg": "VEVA",
+     "perWeek": 0
+    }
+   ],
+   "tijden": {
+    "werkdag": {
+     "ontbijt": "07:00",
+     "tussen1": "10:00",
+     "lunch": "12:15",
+     "tussen2": "15:30",
+     "avond": "18:00",
+     "snack": "21:00"
+    },
+    "weekend": {
+     "ontbijt": "09:00",
+     "tussen1": "11:00",
+     "lunch": "13:00",
+     "tussen2": "15:30",
+     "avond": "18:00",
+     "snack": "21:00"
+    }
+   }
+  }
+ },
+ "momenten": [
+  {
+   "id": "ontbijt",
+   "naam": "Ontbijt"
+  },
+  {
+   "id": "tussen1",
+   "naam": "Tussendoor"
+  },
+  {
+   "id": "lunch",
+   "naam": "Lunch"
+  },
+  {
+   "id": "tussen2",
+   "naam": "Tussendoor"
+  },
+  {
+   "id": "avond",
+   "naam": "Avondeten"
+  },
+  {
+   "id": "snack",
+   "naam": "Snack"
+  }
+ ],
+ "producten": {
+  "havermout": {
+   "kcal": 3.75,
+   "eenheid": "g",
+   "naam": "havermout"
+  },
+  "melk": {
+   "kcal": 0.46,
+   "eenheid": "ml",
+   "naam": "halfvolle melk"
+  },
+  "banaan": {
+   "kcal": 100,
+   "eenheid": "stuk",
+   "naam": "banaan",
+   "meervoud": "bananen"
+  },
+  "appel": {
+   "kcal": 80,
+   "eenheid": "stuk",
+   "naam": "appel",
+   "meervoud": "appels"
+  },
+  "mandarijn": {
+   "kcal": 35,
+   "eenheid": "stuk",
+   "naam": "mandarijn",
+   "meervoud": "mandarijnen"
+  },
+  "fruit": {
+   "kcal": 70,
+   "eenheid": "stuk",
+   "naam": "stuk fruit naar keuze",
+   "meervoud": "stuks fruit naar keuze"
+  },
+  "aardbeien": {
+   "kcal": 0.33,
+   "eenheid": "g",
+   "naam": "aardbeien"
+  },
+  "kwark": {
+   "kcal": 0.57,
+   "eenheid": "g",
+   "naam": "magere kwark"
+  },
+  "yoghurt": {
+   "kcal": 0.37,
+   "eenheid": "g",
+   "naam": "magere yoghurt"
+  },
+  "brood": {
+   "kcal": 95,
+   "eenheid": "stuk",
+   "naam": "snee volkorenbrood, dun besmeerd",
+   "meervoud": "sneetjes volkorenbrood, dun besmeerd"
+  },
+  "ei": {
+   "kcal": 80,
+   "eenheid": "stuk",
+   "naam": "ei",
+   "meervoud": "eieren"
+  },
+  "kipbeleg": {
+   "kcal": 12,
+   "eenheid": "stuk",
+   "naam": "plakje kipfilet",
+   "meervoud": "plakjes kipfilet"
+  },
+  "kaas": {
+   "kcal": 55,
+   "eenheid": "stuk",
+   "naam": "plak 30+ kaas (of 2 plakjes rookvlees)",
+   "meervoud": "plakken 30+ kaas (of rookvlees)"
+  },
+  "komkommer": {
+   "kcal": 0,
+   "eenheid": "vrij",
+   "naam": "komkommer"
+  },
+  "tomaatkomk": {
+   "kcal": 0,
+   "eenheid": "vrij",
+   "naam": "tomaat of komkommer"
+  },
+  "sla": {
+   "kcal": 0,
+   "eenheid": "vrij",
+   "naam": "sla"
+  },
+  "noten": {
+   "kcal": 6.2,
+   "eenheid": "g",
+   "naam": "ongezouten noten"
+  },
+  "wrap": {
+   "kcal": 175,
+   "eenheid": "stuk",
+   "naam": "volkoren wrap",
+   "meervoud": "volkoren wraps"
+  },
+  "kipfilet": {
+   "kcal": 1.1,
+   "eenheid": "g",
+   "naam": "kipfilet (rauw gewogen)"
+  },
+  "kiplunch": {
+   "kcal": 1.1,
+   "eenheid": "g",
+   "naam": "gebakken kipreepjes (rauw gewogen)"
+  },
+  "vis": {
+   "kcal": 0.8,
+   "eenheid": "g",
+   "naam": "witvis, bijvoorbeeld kabeljauw of koolvis"
+  },
+  "gehakt": {
+   "kcal": 1.8,
+   "eenheid": "g",
+   "naam": "mager rundergehakt"
+  },
+  "broccoli": {
+   "kcal": 0.3,
+   "eenheid": "g",
+   "naam": "broccoli"
+  },
+  "bonen": {
+   "kcal": 0.3,
+   "eenheid": "g",
+   "naam": "sperziebonen"
+  },
+  "bloemkool": {
+   "kcal": 0.25,
+   "eenheid": "g",
+   "naam": "bloemkool"
+  },
+  "groenten": {
+   "kcal": 0.3,
+   "eenheid": "g",
+   "naam": "groenten"
+  },
+  "roerbak": {
+   "kcal": 0.3,
+   "eenheid": "g",
+   "naam": "roerbakgroenten"
+  },
+  "aardappel": {
+   "kcal": 0.75,
+   "eenheid": "g",
+   "naam": "aardappelen (rauw gewogen)"
+  },
+  "pasta": {
+   "kcal": 3.5,
+   "eenheid": "g",
+   "naam": "volkoren pasta (droog gewogen)"
+  },
+  "rijst": {
+   "kcal": 3.5,
+   "eenheid": "g",
+   "naam": "zilvervliesrijst (droog gewogen)"
+  },
+  "olie": {
+   "kcal": 90,
+   "eenheid": "el",
+   "naam": "olie of vloeibare boter om te bakken"
+  },
+  "soep": {
+   "kcal": 60,
+   "eenheid": "stuk",
+   "naam": "kom groentesoep (250 ml)",
+   "meervoud": "kommen groentesoep (250 ml)"
+  },
+  "yogsaus": {
+   "kcal": 20,
+   "eenheid": "el",
+   "naam": "yoghurtsaus"
+  }
+ },
+ "dagen": {
+  "ma": [
+   {
+    "moment": "ontbijt",
+    "items": [
+     [
+      "havermout",
+      50,
+      60,
+      80
+     ],
+     [
+      "melk",
+      200,
+      250,
+      300
+     ],
+     [
+      "banaan",
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "moment": "tussen1",
+    "items": [
+     [
+      "appel",
+      1,
+      1,
+      1
+     ],
+     [
+      "brood",
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "moment": "lunch",
+    "items": [
+     [
+      "brood",
+      2,
+      3,
+      4
+     ],
+     [
+      "ei",
+      2,
+      2,
+      2
+     ],
+     [
+      "komkommer",
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "moment": "tussen2",
+    "items": [
+     [
+      "kwark",
+      150,
+      250,
+      250
+     ],
+     [
+      "banaan",
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "moment": "avond",
+    "items": [
+     [
+      "kipfilet",
+      125,
+      150,
+      175
+     ],
+     [
+      "broccoli",
+      250,
+      250,
+      300
+     ],
+     [
+      "aardappel",
+      300,
+      350,
+      400
+     ],
+     [
+      "olie",
+      0.5,
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   {
+    "moment": "snack",
+    "items": [
+     [
+      "yoghurt",
+      150,
+      200,
+      250
+     ],
+     [
+      "mandarijn",
+      1,
+      1,
+      2
+     ]
+    ]
+   }
+  ],
+  "di": [
+   {
+    "moment": "ontbijt",
+    "items": [
+     [
+      "kwark",
+      250,
+      300,
+      300
+     ],
+     [
+      "aardbeien",
+      125,
+      125,
+      150
+     ],
+     [
+      "havermout",
+      30,
+      40,
+      60
+     ]
+    ]
+   },
+   {
+    "moment": "tussen1",
+    "items": [
+     [
+      "banaan",
+      1,
+      1,
+      1
+     ],
+     [
+      "brood",
+      0,
+      0,
+      2
+     ]
+    ]
+   },
+   {
+    "moment": "lunch",
+    "items": [
+     [
+      "brood",
+      2,
+      3,
+      4
+     ],
+     [
+      "kipbeleg",
+      4,
+      6,
+      8
+     ],
+     [
+      "tomaatkomk",
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "moment": "tussen2",
+    "items": [
+     [
+      "noten",
+      25,
+      30,
+      30
+     ],
+     [
+      "appel",
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "moment": "avond",
+    "items": [
+     [
+      "pasta",
+      75,
+      90,
+      110
+     ],
+     [
+      "kipfilet",
+      125,
+      150,
+      175
+     ],
+     [
+      "groenten",
+      250,
+      250,
+      300
+     ],
+     [
+      "olie",
+      0.5,
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   {
+    "moment": "snack",
+    "items": [
+     [
+      "yoghurt",
+      200,
+      200,
+      250
+     ],
+     [
+      "appel",
+      1,
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "wo": [
+   {
+    "moment": "ontbijt",
+    "items": [
+     [
+      "brood",
+      2,
+      2,
+      4
+     ],
+     [
+      "ei",
+      2,
+      2,
+      2
+     ]
+    ]
+   },
+   {
+    "moment": "tussen1",
+    "items": [
+     [
+      "mandarijn",
+      1,
+      2,
+      2
+     ],
+     [
+      "brood",
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "moment": "lunch",
+    "items": [
+     [
+      "wrap",
+      1,
+      2,
+      2
+     ],
+     [
+      "kiplunch",
+      100,
+      125,
+      150
+     ],
+     [
+      "sla",
+      0,
+      0,
+      0
+     ],
+     [
+      "olie",
+      0.5,
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   {
+    "moment": "tussen2",
+    "items": [
+     [
+      "kwark",
+      250,
+      250,
+      250
+     ],
+     [
+      "banaan",
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "moment": "avond",
+    "items": [
+     [
+      "vis",
+      150,
+      175,
+      200
+     ],
+     [
+      "bonen",
+      250,
+      250,
+      300
+     ],
+     [
+      "aardappel",
+      300,
+      350,
+      450
+     ],
+     [
+      "olie",
+      0.5,
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   {
+    "moment": "snack",
+    "items": [
+     [
+      "fruit",
+      1,
+      1,
+      1
+     ],
+     [
+      "yoghurt",
+      150,
+      150,
+      250
+     ]
+    ]
+   }
+  ],
+  "do": [
+   {
+    "moment": "ontbijt",
+    "items": [
+     [
+      "melk",
+      250,
+      300,
+      350
+     ],
+     [
+      "havermout",
+      50,
+      60,
+      80
+     ],
+     [
+      "appel",
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "moment": "tussen1",
+    "items": [
+     [
+      "kwark",
+      150,
+      200,
+      250
+     ],
+     [
+      "brood",
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "moment": "lunch",
+    "items": [
+     [
+      "brood",
+      2,
+      3,
+      4
+     ],
+     [
+      "kaas",
+      2,
+      2,
+      3
+     ],
+     [
+      "komkommer",
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   {
+    "moment": "tussen2",
+    "items": [
+     [
+      "banaan",
+      1,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "moment": "avond",
+    "items": [
+     [
+      "rijst",
+      65,
+      80,
+      110
+     ],
+     [
+      "kipfilet",
+      125,
+      150,
+      175
+     ],
+     [
+      "roerbak",
+      300,
+      300,
+      350
+     ],
+     [
+      "olie",
+      0.5,
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   {
+    "moment": "snack",
+    "items": [
+     [
+      "yoghurt",
+      150,
+      200,
+      250
+     ],
+     [
+      "fruit",
+      1,
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "vr": [
+   {
+    "moment": "ontbijt",
+    "items": [
+     [
+      "kwark",
+      200,
+      250,
+      300
+     ],
+     [
+      "banaan",
+      1,
+      1,
+      1
+     ],
+     [
+      "havermout",
+      30,
+      40,
+      60
+     ]
+    ]
+   },
+   {
+    "moment": "tussen1",
+    "items": [
+     [
+      "appel",
+      1,
+      1,
+      1
+     ],
+     [
+      "brood",
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "moment": "lunch",
+    "items": [
+     [
+      "brood",
+      2,
+      3,
+      4
+     ],
+     [
+      "ei",
+      2,
+      2,
+      3
+     ],
+     [
+      "olie",
+      0.25,
+      0.25,
+      0.25
+     ]
+    ]
+   },
+   {
+    "moment": "tussen2",
+    "items": [
+     [
+      "noten",
+      25,
+      25,
+      30
+     ]
+    ]
+   },
+   {
+    "moment": "avond",
+    "items": [
+     [
+      "gehakt",
+      100,
+      125,
+      150
+     ],
+     [
+      "bloemkool",
+      300,
+      300,
+      350
+     ],
+     [
+      "aardappel",
+      250,
+      300,
+      400
+     ],
+     [
+      "olie",
+      0.25,
+      0.25,
+      0.25
+     ]
+    ]
+   },
+   {
+    "moment": "snack",
+    "items": [
+     [
+      "yoghurt",
+      200,
+      200,
+      250
+     ],
+     [
+      "fruit",
+      0,
+      1,
+      1
+     ]
+    ]
+   }
+  ],
+  "za": [
+   {
+    "moment": "ontbijt",
+    "items": [
+     [
+      "brood",
+      2,
+      2,
+      3
+     ],
+     [
+      "ei",
+      2,
+      2,
+      2
+     ]
+    ]
+   },
+   {
+    "moment": "tussen1",
+    "items": [
+     [
+      "fruit",
+      1,
+      1,
+      1
+     ],
+     [
+      "brood",
+      0,
+      0,
+      1
+     ]
+    ]
+   },
+   {
+    "moment": "lunch",
+    "items": [
+     [
+      "soep",
+      1,
+      1,
+      1
+     ],
+     [
+      "brood",
+      2,
+      3,
+      4
+     ]
+    ]
+   },
+   {
+    "moment": "tussen2",
+    "items": [
+     [
+      "kwark",
+      200,
+      250,
+      250
+     ],
+     [
+      "banaan",
+      0,
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "moment": "avond",
+    "items": [
+     [
+      "wrap",
+      2,
+      2,
+      3
+     ],
+     [
+      "kipfilet",
+      125,
+      150,
+      175
+     ],
+     [
+      "sla",
+      0,
+      0,
+      0
+     ],
+     [
+      "yogsaus",
+      2,
+      2,
+      3
+     ],
+     [
+      "olie",
+      0.5,
+      0.5,
+      0.5
+     ]
+    ]
+   },
+   {
+    "moment": "snack",
+    "items": [
+     [
+      "mandarijn",
+      2,
+      2,
+      2
+     ],
+     [
+      "yoghurt",
+      150,
+      150,
+      250
+     ]
+    ]
+   }
+  ]
+ }
+}

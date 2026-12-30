@@ -1,0 +1,623 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Samen Fit</title>
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Samen Fit">
+<meta name="theme-color" content="#f6f4ef">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icoon-180.png">
+<link rel="icon" href="icoon-192.png">
+<style>
+  :root {
+    --bg: #f6f4ef;
+    --kaart: #ffffff;
+    --tekst: #1f2328;
+    --zacht: #6b7076;
+    --lijn: #e4e1d9;
+    --groen: #2e8a57;
+    --groen-licht: #e6f3eb;
+    --oranje: #c4711b;
+    --oranje-licht: #fbf0e2;
+    --accent: #2f6fb5;
+    --accent-licht: #e8f0f9;
+    --rand: 16px;
+    --ruimte: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+  html, body { background: var(--bg); color: var(--tekst); }
+  body {
+    font: 17px/1.45 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+    padding: calc(env(safe-area-inset-top) + 12px) 0 calc(env(safe-area-inset-bottom) + 84px);
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 560px; margin: 0 auto; padding: 0 var(--ruimte); }
+  h1 { font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.3px; }
+  h2 { font-size: 20px; font-weight: 700; margin: 24px 0 10px; }
+  .sub { color: var(--zacht); font-size: 15px; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  input, textarea { font: inherit; color: inherit; }
+
+  /* Kop */
+  .kop { display: grid; grid-template-columns: 44px 1fr 44px; align-items: center; gap: 8px; margin-bottom: 14px; }
+  .kop .midden { text-align: center; }
+  .rond { width: 44px; height: 44px; border-radius: 22px; background: var(--kaart); border: 1px solid var(--lijn);
+          display: grid; place-items: center; font-size: 20px; }
+  .rond:disabled { opacity: 0.3; }
+
+  /* Kaarten */
+  .kaart { background: var(--kaart); border: 1px solid var(--lijn); border-radius: var(--rand); padding: var(--ruimte); margin-bottom: 12px; }
+
+  /* Kcal-balk */
+  .kcal-rij { display: flex; justify-content: space-between; align-items: baseline; }
+  .kcal-groot { font-size: 30px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .balk { height: 12px; border-radius: 6px; background: var(--lijn); overflow: hidden; margin: 10px 0 8px; }
+  .balk > div { height: 100%; background: var(--accent); border-radius: 6px; transition: width .3s; }
+  .balk.over > div { background: var(--oranje); }
+
+  /* Melding */
+  .melding { display: flex; gap: 12px; align-items: center; background: var(--accent); color: #fff; border-radius: var(--rand);
+             padding: 14px var(--ruimte); margin-bottom: 12px; font-weight: 600; }
+  .melding .icoon { font-size: 26px; }
+
+  /* Maaltijden */
+  .maal { display: grid; grid-template-columns: 58px 1fr; gap: 0 12px; }
+  .maal .tijd { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 17px; padding-top: 1px; }
+  .maal .naam { font-weight: 700; display: flex; justify-content: space-between; gap: 8px; }
+  .maal .naam span { color: var(--zacht); font-weight: 500; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .maal ul { list-style: none; margin: 6px 0 12px; color: #3a3f45; font-size: 16px; }
+  .maal li { padding-left: 16px; position: relative; }
+  .maal li::before { content: ""; position: absolute; left: 3px; top: 10px; width: 6px; height: 6px; border-radius: 3px; background: var(--lijn); }
+  .maal .knoppen { grid-column: 2; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+  .knop { height: 46px; border-radius: 12px; font-weight: 600; font-size: 16px; display: flex; align-items: center; justify-content: center; gap: 6px; }
+  .knop.hoofd { background: var(--accent); color: #fff; }
+  .knop.tweede { background: var(--accent-licht); color: var(--accent); }
+  .knop.vol { grid-column: 1 / -1; }
+  .maal.klaar { border-color: #bfe0cc; background: var(--groen-licht); }
+  .maal.anders { border-color: #f0d6b4; background: var(--oranje-licht); }
+  .status { grid-column: 2; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 15px; font-weight: 600; }
+  .maal.klaar .status { color: var(--groen); }
+  .maal.anders .status { color: var(--oranje); }
+  .status button { color: var(--zacht); font-weight: 500; text-decoration: underline; font-size: 15px; }
+  .nu { box-shadow: 0 0 0 3px var(--accent); }
+
+  /* Formulier iets anders */
+  .form { grid-column: 2; display: grid; gap: 8px; margin-top: 4px; }
+  .form textarea { width: 100%; min-height: 70px; border: 1px solid var(--lijn); border-radius: 12px; padding: 10px 12px; background: #fff; resize: vertical; }
+  .form label { font-size: 15px; color: var(--zacht); }
+  .kcal-keus { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .kcal-keus button { height: 40px; border-radius: 10px; border: 1px solid var(--lijn); background: #fff; font-size: 15px; font-variant-numeric: tabular-nums; }
+  .kcal-keus button.aan { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Zondag */
+  .dagkeus { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; margin-top: 10px; }
+  .dagkeus button { height: 44px; border-radius: 10px; border: 1px solid var(--lijn); background: #fff; font-weight: 600; }
+  .dagkeus button.aan { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+  /* Sport */
+  .sport { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 12px; padding: 12px 0; border-top: 1px solid var(--lijn); }
+  .sport:first-of-type { border-top: 0; padding-top: 4px; }
+  .sport .titel { font-weight: 700; }
+  .vink { width: 52px; height: 52px; border-radius: 26px; border: 2px solid var(--lijn); background: #fff; font-size: 24px; display: grid; place-items: center; color: transparent; }
+  .vink.aan { background: var(--groen); border-color: var(--groen); color: #fff; }
+  .stippen { display: flex; gap: 6px; margin-top: 4px; }
+  .stip { width: 14px; height: 14px; border-radius: 7px; background: var(--lijn); }
+  .stip.aan { background: var(--groen); }
+
+  /* Water */
+  .glazen { display: grid; grid-template-columns: repeat(8, 1fr); gap: 6px; margin-top: 10px; }
+  .glas { height: 44px; border-radius: 10px; border: 1px solid var(--lijn); background: #fff; font-size: 20px; filter: grayscale(1); opacity: .45; }
+  .glas.aan { filter: none; opacity: 1; background: #e9f3fb; border-color: #b9d6ee; }
+
+  /* Week */
+  .weekrij { display: grid; grid-template-columns: 34px 1fr 64px; gap: 10px; align-items: center; padding: 8px 0; border-top: 1px solid var(--lijn); }
+  .weekrij:first-of-type { border-top: 0; }
+  .weekrij .dag { font-weight: 700; }
+  .weekrij .getal { text-align: right; font-variant-numeric: tabular-nums; font-size: 15px; color: var(--zacht); }
+  .weekrij .balk { margin: 0; height: 14px; position: relative; }
+  .doellijn { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--tekst); opacity: .35; }
+  .tegels { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .tegel { background: var(--kaart); border: 1px solid var(--lijn); border-radius: var(--rand); padding: 14px var(--ruimte); }
+  .tegel .waarde { font-size: 26px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .tegel .label { font-size: 14px; color: var(--zacht); }
+
+  /* Boodschappen */
+  .bood { display: grid; grid-template-columns: 32px 1fr auto; gap: 10px; align-items: center; padding: 10px 0; border-top: 1px solid var(--lijn); }
+  .bood:first-of-type { border-top: 0; }
+  .bood .hokje { width: 28px; height: 28px; border-radius: 8px; border: 2px solid var(--lijn); display: grid; place-items: center; color: transparent; font-size: 16px; }
+  .bood.aan .hokje { background: var(--groen); border-color: var(--groen); color: #fff; }
+  .bood.aan .wat { text-decoration: line-through; color: var(--zacht); }
+  .bood .hoeveel { color: var(--zacht); font-variant-numeric: tabular-nums; text-align: right; font-size: 15px; }
+  .schakel { display: grid; grid-template-columns: 1fr 1fr; background: var(--lijn); border-radius: 12px; padding: 3px; margin-bottom: 12px; }
+  .schakel button { height: 38px; border-radius: 10px; font-weight: 600; font-size: 15px; }
+  .schakel button.aan { background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.08); }
+
+  /* Meer */
+  .veld { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+  .veld input { height: 46px; border: 1px solid var(--lijn); border-radius: 12px; padding: 0 12px; background: #fff; width: 100%; }
+  .regel { display: flex; justify-content: space-between; padding: 8px 0; border-top: 1px solid var(--lijn); font-variant-numeric: tabular-nums; }
+  .regel:first-of-type { border-top: 0; }
+  .stap { display: grid; grid-template-columns: 28px 1fr; gap: 10px; margin: 8px 0; }
+  .stap b { width: 28px; height: 28px; border-radius: 14px; background: var(--accent-licht); color: var(--accent); display: grid; place-items: center; font-size: 15px; }
+  .tip { padding: 10px 0; border-top: 1px solid var(--lijn); }
+  .tip:first-of-type { border-top: 0; }
+  a.knop { text-decoration: none; }
+
+  /* Kies persoon */
+  .kies { display: grid; gap: 12px; margin-top: 24px; }
+  .kies button { height: 76px; border-radius: var(--rand); background: var(--kaart); border: 1px solid var(--lijn); display: grid; grid-template-columns: 52px 1fr auto; align-items: center; gap: 14px; padding: 0 18px; text-align: left; }
+  .kies .letter { width: 52px; height: 52px; border-radius: 26px; color: #fff; display: grid; place-items: center; font-size: 22px; font-weight: 700; }
+  .kies .wie { font-size: 20px; font-weight: 700; }
+
+  /* Tabbalk */
+  nav { position: fixed; left: 0; right: 0; bottom: 0; background: rgba(255,255,255,.94); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+        border-top: 1px solid var(--lijn); padding-bottom: env(safe-area-inset-bottom); z-index: 10; }
+  nav .tabs { max-width: 560px; margin: 0 auto; display: grid; grid-template-columns: repeat(4, 1fr); }
+  nav button { height: 60px; display: grid; justify-items: center; align-content: center; gap: 2px; font-size: 12px; color: var(--zacht); font-weight: 600; }
+  nav button .i { font-size: 22px; line-height: 1; filter: grayscale(1); opacity: .6; }
+  nav button.aan { color: var(--accent); }
+  nav button.aan .i { filter: none; opacity: 1; }
+  .verborgen { display: none !important; }
+</style>
+</head>
+<body>
+<main id="app"></main>
+<nav id="nav" class="verborgen">
+  <div class="tabs">
+    <button data-tab="vandaag"><span class="i">🍽️</span>Vandaag</button>
+    <button data-tab="week"><span class="i">📊</span>Week</button>
+    <button data-tab="boodschappen"><span class="i">🛒</span>Boodschappen</button>
+    <button data-tab="meer"><span class="i">⚙️</span>Meer</button>
+  </div>
+</nav>
+
+<script>
+"use strict";
+/* ============ Instellingen ============ */
+const BROOD_SNEETJES = 22;           // sneetjes in een heel volkorenbrood
+const DAGCODES = ["zo", "ma", "di", "wo", "do", "vr", "za"];
+const DAGNAMEN = { ma: "maandag", di: "dinsdag", wo: "woensdag", do: "donderdag", vr: "vrijdag", za: "zaterdag", zo: "zondag" };
+const MAANDEN = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
+const OPSLAG = "samenfit-v1";
+
+let D = null;                         // data.json
+let S = laad();                       // opgeslagen stand
+let tab = "vandaag";
+let dagOffset = 0;                    // 0 = vandaag, -1 = gisteren
+let weekOffset = 0;
+let openForm = null;                  // moment-id van open "iets anders"-formulier
+let formKcal = null;
+let boodAlles = true;
+
+function laad() {
+  try { return JSON.parse(localStorage.getItem(OPSLAG)) || {}; } catch (e) { return {}; }
+}
+function bewaar() { localStorage.setItem(OPSLAG, JSON.stringify(S)); }
+
+/* ============ Hulp ============ */
+const $ = (s) => document.querySelector(s);
+const getal = (n) => Math.round(n).toLocaleString("nl-NL");
+function esc(t) { return String(t).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
+function datumKey(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+function plusDagen(d, n) { const x = new Date(d); x.setDate(x.getDate() + n); return x; }
+function vandaag() { const d = new Date(); d.setHours(12, 0, 0, 0); return d; }
+function maandagVan(d) { const x = new Date(d); const w = (x.getDay() + 6) % 7; x.setDate(x.getDate() - w); return x; }
+function dagcode(d) { return DAGCODES[d.getDay()]; }
+function mooieDatum(d) { return DAGNAMEN[dagcode(d)].replace(/^./, (c) => c.toUpperCase()) + " " + d.getDate() + " " + MAANDEN[d.getMonth()]; }
+function breuk(n) {
+  const heel = Math.floor(n), rest = n - heel;
+  const t = rest === 0.25 ? "¼" : rest === 0.5 ? "½" : rest === 0.75 ? "¾" : "";
+  return (heel ? String(heel) : "") + t || "0";
+}
+function persoonIndex(p) { return ["ilse", "richard", "tim"].indexOf(p); }
+function P() { return D.personen[S.persoon]; }
+
+function dagStand(key, wie = S.persoon) {
+  S.dagen = S.dagen || {};
+  S.dagen[wie] = S.dagen[wie] || {};
+  S.dagen[wie][key] = S.dagen[wie][key] || { maal: {}, sport: {}, water: 0 };
+  return S.dagen[wie][key];
+}
+function heeftStand(key, wie = S.persoon) { return !!(S.dagen && S.dagen[wie] && S.dagen[wie][key]); }
+
+/* Welk menu geldt op een datum (zondag: zelf gekozen dag) */
+function menuCode(d, wie = S.persoon) {
+  const c = dagcode(d);
+  if (c !== "zo") return c;
+  const st = heeftStand(datumKey(d), wie) ? dagStand(datumKey(d), wie) : null;
+  return st && st.zondag ? st.zondag : null;
+}
+function itemRegel(it, pi) {
+  const p = D.producten[it[0]], n = it[pi + 1];
+  switch (p.eenheid) {
+    case "vrij": return p.naam.replace(/^./, (c) => c.toUpperCase()) + ", zoveel je wilt";
+    case "g": return n + " g " + p.naam;
+    case "ml": return n + " ml " + p.naam;
+    case "el": return breuk(n) + " el " + p.naam;
+    default: return n === 1 ? "1 " + p.naam : breuk(n) + " " + p.meervoud;
+  }
+}
+function itemsVoor(maal, pi) { return maal.items.filter((it) => D.producten[it[0]].eenheid === "vrij" || it[pi + 1] > 0); }
+function kcalMaal(maal, pi) { return itemsVoor(maal, pi).reduce((s, it) => s + D.producten[it[0]].kcal * it[pi + 1], 0); }
+/* Momenten die op een dag samen met een ander moment gegeten worden, bv. {tussen1: "ontbijt"} */
+function samenVoor(d, wie = S.persoon) {
+  const c = dagcode(d), s = D.personen[wie].samen || {};
+  return s[c === "za" || c === "zo" ? "weekend" : "werkdag"] || {};
+}
+function metSamen(d, id, wie = S.persoon) { const s = samenVoor(d, wie); return [id, ...Object.keys(s).filter((k) => s[k] === id)]; }
+function tijdenVoor(d, wie = S.persoon) {
+  const c = dagcode(d);
+  return D.personen[wie].tijden[c === "za" || c === "zo" ? "weekend" : "werkdag"];
+}
+function gegetenKcal(d, wie = S.persoon) {
+  const key = datumKey(d);
+  if (!heeftStand(key, wie)) return 0;
+  const st = dagStand(key, wie), code = menuCode(d, wie), pi = persoonIndex(wie);
+  let tot = 0;
+  for (const [id, m] of Object.entries(st.maal)) {
+    if (m.status === "ok" && code) {
+      const maal = D.dagen[code].find((x) => x.moment === id);
+      if (maal) tot += kcalMaal(maal, pi);
+    } else if (m.status === "anders") tot += Number(m.kcal) || 0;
+  }
+  return tot;
+}
+function sportDezeWeek(maandag, id, wie = S.persoon) {
+  let n = 0;
+  for (let i = 0; i < 7; i++) {
+    const key = datumKey(plusDagen(maandag, i));
+    if (heeftStand(key, wie) && dagStand(key, wie).sport[id]) n++;
+  }
+  return n;
+}
+
+/* ============ Schermen ============ */
+function teken() {
+  const app = $("#app");
+  if (!D) { app.innerHTML = '<p class="sub" style="margin-top:40px;text-align:center">Laden...</p>'; return; }
+  if (!S.persoon) { $("#nav").classList.add("verborgen"); app.innerHTML = kiesScherm(); return; }
+  document.documentElement.style.setProperty("--accent", P().kleur);
+  document.documentElement.style.setProperty("--accent-licht", P().kleur + "1a");
+  $("#nav").classList.remove("verborgen");
+  document.querySelectorAll("nav button").forEach((b) => b.classList.toggle("aan", b.dataset.tab === tab));
+  app.innerHTML = { vandaag: vandaagScherm, week: weekScherm, boodschappen: boodScherm, meer: meerScherm }[tab]();
+}
+
+function kiesScherm() {
+  const knoppen = ["ilse", "richard", "tim"].map((id) => {
+    const p = D.personen[id];
+    return `<button data-actie="kies" data-wie="${id}">
+      <span class="letter" style="background:${p.kleur}">${p.naam[0]}</span>
+      <span><span class="wie">${p.naam}</span><br><span class="sub">ongeveer ${getal(p.doel)} kcal per dag</span></span>
+      <span class="sub">›</span></button>`;
+  }).join("");
+  return `<h1 style="margin-top:28px">Samen Fit</h1>
+    <p class="sub" style="margin-top:6px">Met z'n drieën gezond eten en bewegen. Wie ben jij?</p>
+    <div class="kies">${knoppen}</div>
+    <p class="sub" style="margin-top:20px">Wat je afvinkt, blijft op je eigen telefoon.</p>`;
+}
+
+function vandaagScherm() {
+  const d = plusDagen(vandaag(), dagOffset), key = datumKey(d), pi = persoonIndex(S.persoon);
+  const st = dagStand(key), code = menuCode(d), tijden = tijdenVoor(d), p = P();
+  const isVandaag = dagOffset === 0;
+  const nuMin = new Date().getHours() * 60 + new Date().getMinutes();
+  const titel = isVandaag ? "Vandaag" : dagOffset === -1 ? "Gisteren" : dagOffset === 1 ? "Morgen" : DAGNAMEN[dagcode(d)].replace(/^./, (c) => c.toUpperCase());
+
+  let html = `<div class="kop">
+      <button class="rond" data-actie="dag" data-stap="-1" ${dagOffset <= -6 ? "disabled" : ""} aria-label="Vorige dag">‹</button>
+      <div class="midden"><h1>${titel}</h1><div class="sub">${mooieDatum(d)}</div></div>
+      <button class="rond" data-actie="dag" data-stap="1" ${dagOffset >= 1 ? "disabled" : ""} aria-label="Volgende dag">›</button>
+    </div>`;
+
+  // Kcal
+  const gegeten = gegetenKcal(d), doel = p.doel, pct = Math.min(100, (gegeten / doel) * 100);
+  html += `<div class="kaart">
+      <div class="kcal-rij"><span class="kcal-groot">${getal(gegeten)}</span><span class="sub">van ${getal(doel)} kcal</span></div>
+      <div class="balk ${gegeten > doel ? "over" : ""}"><div style="width:${pct}%"></div></div>
+      <div class="sub">${gegeten > doel ? "Je zit " + getal(gegeten - doel) + " kcal boven je doel. Geeft niks, morgen weer." : "Nog " + getal(doel - gegeten) + " kcal over vandaag."}</div>
+    </div>`;
+
+  // Zondag: dag kiezen
+  if (dagcode(d) === "zo") {
+    const knoppen = ["ma", "di", "wo", "do", "vr", "za"].map((c) => `<button data-actie="zondag" data-dag="${c}" class="${st.zondag === c ? "aan" : ""}">${c}</button>`).join("");
+    html += `<div class="kaart"><b>Zondag kies je zelf</b>
+      <div class="sub">Welk menu van de week eet je vandaag?</div><div class="dagkeus">${knoppen}</div></div>`;
+  }
+
+  // Melding: eerstvolgende moment dat al voorbij is en nog niet afgevinkt
+  let nuMoment = null;
+  if (isVandaag && code) {
+    const samen = samenVoor(d);
+    for (const m of D.momenten) {
+      if (samen[m.id]) continue;
+      const [u, mi] = tijden[m.id].split(":").map(Number);
+      if (u * 60 + mi <= nuMin && !st.maal[m.id]) nuMoment = m;
+    }
+    if (nuMoment) html += `<div class="melding"><span class="icoon">⏰</span><span>Tijd voor je ${nuMoment.naam.toLowerCase()} (${tijden[nuMoment.id]}). Vink hem af als je gegeten hebt.</span></div>`;
+  }
+
+  // Maaltijden
+  html += `<h2>Eten</h2>`;
+  if (!code) {
+    html += `<div class="kaart"><span class="sub">Kies hierboven eerst welk menu je vandaag eet.</span></div>`;
+  } else {
+    const samen = samenVoor(d);
+    for (const m of D.momenten) {
+      if (samen[m.id]) continue;
+      const maaltijden = metSamen(d, m.id).map((id) => D.dagen[code].find((x) => x.moment === id));
+      const items = maaltijden.flatMap((x) => itemsVoor(x, pi)), kcal = maaltijden.reduce((t, x) => t + kcalMaal(x, pi), 0), s = st.maal[m.id];
+      const klasse = s ? (s.status === "ok" ? "klaar" : "anders") : (nuMoment && nuMoment.id === m.id ? "nu" : "");
+      html += `<div class="kaart maal ${klasse}">
+        <div class="tijd">${tijden[m.id]}</div>
+        <div>
+          <div class="naam">${m.naam}<span>${getal(kcal)} kcal</span></div>
+          <ul>${items.map((it) => `<li>${esc(itemRegel(it, pi))}</li>`).join("")}</ul>
+        </div>`;
+      if (s && s.status === "ok") {
+        html += `<div class="status"><span>✓ Gegeten om ${s.tijd}</span><button data-actie="wis" data-moment="${m.id}">Ongedaan</button></div>`;
+      } else if (s && s.status === "anders") {
+        html += `<div class="status"><span>Iets anders: ${esc(s.tekst || "-")}${s.kcal ? " (ongeveer " + getal(s.kcal) + " kcal)" : ""}</span><button data-actie="wis" data-moment="${m.id}">Ongedaan</button></div>`;
+      } else if (openForm === m.id) {
+        const keuzes = [100, 200, 300, 400, 500, 600, 800, 1000];
+        html += `<div class="form">
+            <label for="tekst-${m.id}">Wat heb je gegeten?</label>
+            <textarea id="tekst-${m.id}" placeholder="Bijvoorbeeld: broodje kroket in de kantine"></textarea>
+            <label>Hoeveel kcal ongeveer? (mag je overslaan)</label>
+            <div class="kcal-keus">${keuzes.map((k) => `<button data-actie="kcalkeus" data-kcal="${k}" class="${formKcal === k ? "aan" : ""}">${k}</button>`).join("")}</div>
+            <div class="knoppen" style="grid-column:auto">
+              <button class="knop tweede" data-actie="annuleer">Annuleren</button>
+              <button class="knop hoofd" data-actie="bewaaranders" data-moment="${m.id}">Bewaren</button>
+            </div>
+          </div>`;
+      } else {
+        html += `<div class="knoppen">
+            <button class="knop hoofd" data-actie="gegeten" data-moment="${m.id}">✓ Gegeten</button>
+            <button class="knop tweede" data-actie="anders" data-moment="${m.id}">Iets anders</button>
+          </div>`;
+      }
+      html += `</div>`;
+    }
+  }
+
+  // Sport
+  const maandag = maandagVan(d);
+  html += `<h2>Bewegen</h2><div class="kaart">`;
+  for (const sp of p.sport) {
+    const n = sportDezeWeek(maandag, sp.id), aan = !!st.sport[sp.id];
+    const stippen = sp.perWeek ? `<div class="stippen">${Array.from({ length: sp.perWeek }, (_, i) => `<span class="stip ${i < n ? "aan" : ""}"></span>`).join("")}</div>` : "";
+    const telling = sp.perWeek ? `${n} van ${sp.perWeek} deze week` : `${n}x deze week`;
+    html += `<div class="sport">
+        <div><div class="titel">${esc(sp.naam)}</div><div class="sub">${esc(sp.uitleg)} · ${telling}</div>${stippen}</div>
+        <button class="vink ${aan ? "aan" : ""}" data-actie="sport" data-id="${sp.id}" aria-label="${esc(sp.naam)} gedaan">✓</button>
+      </div>`;
+  }
+  html += `</div>`;
+
+  // Water
+  html += `<h2>Water</h2><div class="kaart"><div class="sub">${st.water} van 8 glazen</div>
+    <div class="glazen">${Array.from({ length: 8 }, (_, i) => `<button class="glas ${i < st.water ? "aan" : ""}" data-actie="water" data-n="${i + 1}" aria-label="${i + 1} glazen">💧</button>`).join("")}</div></div>`;
+  return html;
+}
+
+function weekScherm() {
+  const maandag = plusDagen(maandagVan(vandaag()), weekOffset * 7), p = P();
+  const zondag = plusDagen(maandag, 6);
+  const titel = weekOffset === 0 ? "Deze week" : weekOffset === -1 ? "Vorige week" : "Week van " + maandag.getDate() + " " + MAANDEN[maandag.getMonth()];
+  let html = `<div class="kop">
+      <button class="rond" data-actie="week" data-stap="-1" aria-label="Vorige week">‹</button>
+      <div class="midden"><h1>${titel}</h1><div class="sub">${maandag.getDate()} ${MAANDEN[maandag.getMonth()]} tot ${zondag.getDate()} ${MAANDEN[zondag.getMonth()]}</div></div>
+      <button class="rond" data-actie="week" data-stap="1" ${weekOffset >= 0 ? "disabled" : ""} aria-label="Volgende week">›</button>
+    </div>`;
+
+  // Tegels sport
+  html += `<div class="tegels">`;
+  for (const sp of p.sport) {
+    const n = sportDezeWeek(maandag, sp.id);
+    html += `<div class="tegel"><div class="waarde">${n}${sp.perWeek ? " / " + sp.perWeek : "x"}</div><div class="label">${esc(sp.naam)}</div></div>`;
+  }
+  // gemiddeld kcal over dagen met iets afgevinkt
+  let som = 0, dagen = 0, water = 0;
+  for (let i = 0; i < 7; i++) {
+    const d = plusDagen(maandag, i), k = gegetenKcal(d);
+    if (k > 0) { som += k; dagen++; }
+    if (heeftStand(datumKey(d))) water += dagStand(datumKey(d)).water;
+  }
+  html += `<div class="tegel"><div class="waarde">${dagen ? getal(som / dagen) : "-"}</div><div class="label">gemiddeld kcal per dag</div></div>`;
+  html += `<div class="tegel"><div class="waarde">${water}</div><div class="label">glazen water</div></div>`;
+  if (p.sport.length % 2) html += `<div></div>`;
+  html += `</div>`;
+
+  // Kcal per dag
+  html += `<h2>Eten per dag</h2><div class="kaart">`;
+  const max = p.doel * 1.3;
+  for (let i = 0; i < 7; i++) {
+    const d = plusDagen(maandag, i), k = gegetenKcal(d);
+    html += `<div class="weekrij"><span class="dag">${dagcode(d)}</span>
+      <div class="balk ${k > p.doel ? "over" : ""}"><div style="width:${Math.min(100, (k / max) * 100)}%"></div><span class="doellijn" style="left:${(p.doel / max) * 100}%"></span></div>
+      <span class="getal">${k ? getal(k) : "-"}</span></div>`;
+  }
+  html += `<p class="sub" style="margin-top:8px">Het streepje is je doel van ${getal(p.doel)} kcal.</p></div>`;
+
+  return html;
+}
+
+function boodschappen(wie) {
+  const totaal = {};
+  for (const code of ["ma", "di", "wo", "do", "vr", "za"]) {
+    for (const maal of D.dagen[code]) {
+      for (const it of maal.items) {
+        for (const p of wie) {
+          const pi = persoonIndex(p), n = it[pi + 1];
+          if (D.producten[it[0]].eenheid === "vrij" || n > 0) totaal[it[0]] = (totaal[it[0]] || 0) + n;
+        }
+      }
+    }
+  }
+  // Volgorde zoals in de supermarkt ongeveer
+  const volgorde = ["appel","banaan","mandarijn","fruit","aardbeien","komkommer","tomaatkomk","sla","broccoli","bonen","bloemkool","groenten","roerbak","aardappel","soep",
+    "brood","wrap","havermout","pasta","rijst","noten","melk","kwark","yoghurt","yogsaus","ei","kaas","kipbeleg","kipfilet","kiplunch","gehakt","vis","olie"];
+  const rijen = [];
+  let kip = 0;
+  for (const id of volgorde) {
+    if (!(id in totaal)) continue;
+    const p = D.producten[id], n = totaal[id];
+    if (id === "kipfilet" || id === "kiplunch") { kip += n; continue; }
+    if (id === "olie") continue;
+    let wat = p.naam.replace(/ \(.*\)$/, "").replace(/, .*$/, ""), hoeveel = "";
+    if (p.eenheid === "vrij") { hoeveel = "naar behoefte"; if (id === "tomaatkomk") wat = "tomaten"; }
+    else if (p.eenheid === "g") hoeveel = n >= 1000 ? (n / 1000).toLocaleString("nl-NL", { maximumFractionDigits: 1 }) + " kg" : getal(n) + " g";
+    else if (p.eenheid === "ml") hoeveel = (n / 1000).toLocaleString("nl-NL", { maximumFractionDigits: 1 }) + " liter";
+    else if (id === "brood") { wat = "volkorenbrood"; hoeveel = Math.ceil(n / BROOD_SNEETJES) + (Math.ceil(n / BROOD_SNEETJES) === 1 ? " brood" : " broden") + " (" + n + " sneetjes)"; }
+    else if (id === "ei") { wat = "eieren"; hoeveel = n + " stuks"; }
+    else if (id === "kipbeleg") { wat = "kipfilet als beleg"; hoeveel = n + " plakjes"; }
+    else if (id === "kaas") { wat = "30+ kaas of rookvlees"; hoeveel = n + " plakken"; }
+    else if (id === "soep") { wat = "groentesoep"; hoeveel = (n / 4).toLocaleString("nl-NL", { maximumFractionDigits: 1 }) + " liter"; }
+    else if (id === "yogsaus") { hoeveel = n + " el"; }
+    else if (id === "fruit") { wat = "fruit naar keuze"; hoeveel = n + " stuks"; }
+    else if (id === "wrap") { wat = "volkoren wraps"; hoeveel = n + " stuks"; }
+    else hoeveel = n + " stuks";
+    rijen.push({ id, wat: wat.replace(/^./, (c) => c.toUpperCase()), hoeveel });
+  }
+  if (kip) rijen.splice(rijen.findIndex((r) => r.id === "kaas" || r.id === "kipbeleg") + 1 || rijen.length, 0,
+    { id: "kip", wat: "Kipfilet", hoeveel: (kip / 1000).toLocaleString("nl-NL", { maximumFractionDigits: 1 }) + " kg" });
+  rijen.push({ id: "olie", wat: "Olie of vloeibare boter", hoeveel: "1 fles is genoeg" });
+  return rijen;
+}
+
+function boodScherm() {
+  const wekKey = datumKey(maandagVan(vandaag()));
+  S.bood = S.bood || {};
+  if (S.bood.week !== wekKey) S.bood = { week: wekKey, aan: {} };
+  const wie = boodAlles ? ["ilse", "richard", "tim"] : [S.persoon];
+  const rijen = boodschappen(wie);
+  let html = `<div class="kop" style="grid-template-columns:1fr"><div><h1>Boodschappen</h1><div class="sub">Maandag tot en met zaterdag. Zondag kies je zelf, haal daar iets extra voor.</div></div></div>
+    <div class="schakel"><button data-actie="boodwie" data-alles="1" class="${boodAlles ? "aan" : ""}">Voor ons drieën</button><button data-actie="boodwie" data-alles="0" class="${boodAlles ? "" : "aan"}">Alleen ${P().naam}</button></div>
+    <div class="kaart">`;
+  for (const r of rijen) {
+    const aan = !!S.bood.aan[r.id];
+    html += `<button class="bood ${aan ? "aan" : ""}" data-actie="bood" data-id="${r.id}" style="width:100%;text-align:left">
+      <span class="hokje">✓</span><span class="wat">${esc(r.wat)}</span><span class="hoeveel">${esc(r.hoeveel)}</span></button>`;
+  }
+  html += `</div><p class="sub">De vinkjes gaan elke maandag vanzelf weer uit.</p>`;
+  return html;
+}
+
+function meerScherm() {
+  const p = P();
+  S.gewicht = S.gewicht || {};
+  const lijst = (S.gewicht[S.persoon] || []).slice().sort((a, b) => a.datum.localeCompare(b.datum));
+  let html = `<div class="kop" style="grid-template-columns:1fr"><div><h1>Meer</h1><div class="sub">Je bent ingelogd als ${p.naam}</div></div></div>`;
+
+  // Gewicht
+  html += `<h2>Gewicht</h2><div class="kaart">
+      <div class="sub" style="margin-bottom:8px">Weeg jezelf een keer per week, op dezelfde dag, voor het ontbijt.</div>
+      <div class="veld"><input id="kg" type="number" inputmode="decimal" step="0.1" placeholder="Bijvoorbeeld 82,4"><button class="knop hoofd" style="padding:0 18px" data-actie="gewicht">Bewaren</button></div>`;
+  if (lijst.length) {
+    const start = lijst[0].kg, laatst = lijst[lijst.length - 1].kg, verschil = laatst - start;
+    html += `<p style="margin:12px 0 4px;font-weight:700">${verschil < 0 ? "Al " + Math.abs(verschil).toLocaleString("nl-NL", { maximumFractionDigits: 1 }) + " kg eraf. Goed bezig!" : verschil > 0 ? Math.abs(verschil).toLocaleString("nl-NL", { maximumFractionDigits: 1 }) + " kg erbij sinds de start. Gewoon doorgaan." : "Nog gelijk aan je start."}</p>`;
+    html += lijst.slice().reverse().slice(0, 12).map((g) => {
+      const d = new Date(g.datum + "T12:00:00");
+      return `<div class="regel"><span>${d.getDate()} ${MAANDEN[d.getMonth()]}</span><span>${g.kg.toLocaleString("nl-NL", { minimumFractionDigits: 1, maximumFractionDigits: 1 })} kg</span></div>`;
+    }).join("");
+  }
+  html += `</div>`;
+
+  // Meldingen
+  html += `<h2>Meldingen op je iPhone</h2><div class="kaart">
+      <p>Je krijgt een melding op elk eetmoment, met wat je dan eet. Dat gaat via je agenda, zodat het altijd werkt, ook als deze app dicht is.</p>
+      <div class="stap"><b>1</b><span>Open de app <strong>Agenda</strong>, tik onderaan op <i>Agenda's</i> en maak een nieuwe agenda <i>Samen Fit</i>.</span></div>
+      <div class="stap"><b>2</b><span>Kom terug en tik hieronder op de knop. Kies <i>Voeg alles toe</i> en daarna de agenda <i>Samen Fit</i>.</span></div>
+      <div class="stap"><b>3</b><span>Klaar. Wil je stoppen, verwijder dan later de agenda <i>Samen Fit</i>.</span></div>
+      <a class="knop hoofd" style="margin-top:8px" href="ics/${S.persoon}.ics">📅 Eetmomenten van ${p.naam} toevoegen</a>
+    </div>`;
+
+  // Tips
+  const tips = {
+    ilse: ["Je schema zit rond 1.500 kcal. De rest is ruimte voor koffie met melk, een scheutje saus of een extra stuk fruit.",
+           "Loop je 's avonds, eet dan je tussendoortje van de middag een uur ervoor. Dan heb je energie zonder vol te zitten."],
+    richard: ["Je loopt 's ochtends nuchter en ontbijt in je pauze van 09:30. Drink voor en na het lopen een groot glas water.",
+              "Neem je ontbijt mee naar je werk. Havermout kun je de avond ervoor al klaarzetten met melk in een bakje (overnight oats).",
+              "Voel je je slap tijdens het lopen, eet dan de banaan van je ontbijt vooraf.",
+              "Je schema zit rond 1.750 kcal. De rest is ruimte voor koffie met melk op het werk."],
+    tim: ["Je sport veel, dus eet al je momenten. Sla vooral het ontbijt en de tussendoortjes niet over.",
+          "Na de sportschool: je avondsnack met yoghurt helpt je spieren herstellen. Eet hem binnen een uur na het sporten.",
+          "Ben je de hele dag moe of heb je echt honger? Zeg het. Dan doen we er een snee brood bij. Met zoveel sport mag je niet te weinig eten."]
+  };
+  html += `<h2>Tips voor ${p.naam}</h2><div class="kaart">${tips[S.persoon].map((t) => `<div class="tip">${esc(t)}</div>`).join("")}</div>`;
+
+  html += `<h2>Wissel van persoon</h2><div class="kaart">
+      <p class="sub" style="margin-bottom:10px">Iedereen gebruikt de app op zijn eigen telefoon. Wisselen is handig om even mee te kijken.</p>
+      <button class="knop tweede vol" style="width:100%" data-actie="wissel">Andere persoon kiezen</button></div>
+      <p class="sub" style="text-align:center;margin:20px 0 8px">Samen Fit, gemaakt voor Ilse, Richard en Tim</p>`;
+  return html;
+}
+
+/* ============ Acties ============ */
+document.addEventListener("click", (e) => {
+  const tabKnop = e.target.closest("nav button");
+  if (tabKnop) { tab = tabKnop.dataset.tab; dagOffset = 0; weekOffset = 0; openForm = null; teken(); window.scrollTo(0, 0); return; }
+  const el = e.target.closest("[data-actie]");
+  if (!el) return;
+  const a = el.dataset.actie, d = plusDagen(vandaag(), dagOffset), key = datumKey(d);
+  const nu = new Date(), tijd = String(nu.getHours()).padStart(2, "0") + ":" + String(nu.getMinutes()).padStart(2, "0");
+  switch (a) {
+    case "kies": S.persoon = el.dataset.wie; tab = "vandaag"; break;
+    case "wissel": S.persoon = null; break;
+    case "dag": dagOffset += Number(el.dataset.stap); openForm = null; break;
+    case "week": weekOffset += Number(el.dataset.stap); break;
+    case "zondag": dagStand(key).zondag = el.dataset.dag; break;
+    case "gegeten": for (const id of metSamen(d, el.dataset.moment)) dagStand(key).maal[id] = { status: "ok", tijd }; break;
+    case "anders": openForm = el.dataset.moment; formKcal = null; break;
+    case "annuleer": openForm = null; break;
+    case "kcalkeus": {
+      const tekst = $("#tekst-" + openForm) ? $("#tekst-" + openForm).value : "";
+      formKcal = formKcal === Number(el.dataset.kcal) ? null : Number(el.dataset.kcal);
+      teken(); if ($("#tekst-" + openForm)) $("#tekst-" + openForm).value = tekst; return;
+    }
+    case "bewaaranders": {
+      const tekst = ($("#tekst-" + el.dataset.moment) || {}).value || "";
+      dagStand(key).maal[el.dataset.moment] = { status: "anders", tekst: tekst.trim(), kcal: formKcal, tijd };
+      for (const id of metSamen(d, el.dataset.moment).slice(1)) dagStand(key).maal[id] = { status: "anders", tekst: "", kcal: 0, tijd };
+      openForm = null; break;
+    }
+    case "wis": for (const id of metSamen(d, el.dataset.moment)) delete dagStand(key).maal[id]; break;
+    case "sport": { const st = dagStand(key); st.sport[el.dataset.id] = !st.sport[el.dataset.id]; break; }
+    case "water": { const st = dagStand(key), n = Number(el.dataset.n); st.water = st.water === n ? n - 1 : n; break; }
+    case "boodwie": boodAlles = el.dataset.alles === "1"; break;
+    case "bood": S.bood.aan[el.dataset.id] = !S.bood.aan[el.dataset.id]; break;
+    case "gewicht": {
+      const kg = parseFloat(String($("#kg").value).replace(",", "."));
+      if (!(kg > 30 && kg < 250)) { alert("Vul je gewicht in kilo's in, bijvoorbeeld 82,4"); return; }
+      S.gewicht = S.gewicht || {};
+      const lijst = (S.gewicht[S.persoon] = (S.gewicht[S.persoon] || []).filter((g) => g.datum !== datumKey(vandaag())));
+      lijst.push({ datum: datumKey(vandaag()), kg });
+      break;
+    }
+  }
+  bewaar(); teken();
+});
+
+/* Elke minuut verversen, zodat de melding in de app op tijd verschijnt */
+setInterval(() => { if (tab === "vandaag" && !openForm) teken(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !openForm) teken(); });
+
+fetch("data.json", { cache: "no-cache" }).then((r) => r.json()).then((j) => {
+  D = j;
+  // Eigen link per persoon: ...?wie=tim zet meteen de goede persoon
+  const q = new URLSearchParams(location.search);
+  if (D.personen[q.get("wie")]) { S.persoon = q.get("wie"); bewaar(); }
+  if (["vandaag", "week", "boodschappen", "meer"].includes(q.get("tab"))) tab = q.get("tab");
+  teken();
+})
+  .catch(() => { $("#app").innerHTML = '<p style="margin-top:40px">Het schema kon niet laden. Heb je internet? Probeer het zo nog eens.</p>'; });
+teken();
+
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js");
+</script>
+</body>
+</html>

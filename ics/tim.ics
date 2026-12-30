@@ -1,0 +1,754 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Samen Fit//NL
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Samen Fit Tim
+X-WR-TIMEZONE:Europe/Amsterdam
+BEGIN:VTIMEZONE
+TZID:Europe/Amsterdam
+BEGIN:DAYLIGHT
+TZOFFSETFROM:+0100
+TZOFFSETTO:+0200
+TZNAME:CEST
+DTSTART:19700329T020000
+RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU
+END:DAYLIGHT
+BEGIN:STANDARD
+TZOFFSETFROM:+0200
+TZOFFSETTO:+0100
+TZNAME:CET
+DTSTART:19701025T030000
+RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
+END:STANDARD
+END:VTIMEZONE
+BEGIN:VEVENT
+UID:samenfit-tim-ma-ontbijt@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270104T070000
+DTEND;TZID=Europe/Amsterdam:20270104T071500
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Ontbijt: 80 g havermout\, 300 ml melk\, 1 banaan
+DESCRIPTION:- 80 g havermout\n- 300 ml halfvolle melk\n- 1 banaan\n\nVink a
+ f in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ontbijt: 80 g havermout\, 300 ml melk\, 1 banaan
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-ma-tussen1@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270104T100000
+DTEND;TZID=Europe/Amsterdam:20270104T101500
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Tussendoor: 1 appel\, 1 snee brood
+DESCRIPTION:- 1 appel\n- 1 snee volkorenbrood\, dun besmeerd\n\nVink af in 
+ Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tussendoor: 1 appel\, 1 snee brood
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-ma-lunch@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270104T121500
+DTEND;TZID=Europe/Amsterdam:20270104T123000
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Lunch: 4 sneetjes brood\, 2 eieren\, komkommer
+DESCRIPTION:- 4 sneetjes volkorenbrood\, dun besmeerd\n- 2 eieren\n- komkom
+ mer\, zoveel je wilt\n\nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lunch: 4 sneetjes brood\, 2 eieren\, komkommer
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-ma-tussen2@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270104T153000
+DTEND;TZID=Europe/Amsterdam:20270104T154500
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Tussendoor: 250 g kwark\, 1 banaan
+DESCRIPTION:- 250 g magere kwark\n- 1 banaan\n\nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tussendoor: 250 g kwark\, 1 banaan
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-ma-avond@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270104T180000
+DTEND;TZID=Europe/Amsterdam:20270104T181500
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Avondeten: kip\, broccoli\, aardappelen
+DESCRIPTION:- 175 g kipfilet (rauw gewogen)\n- 300 g broccoli\n- 400 g aard
+ appelen (rauw gewogen)\n- ½ el olie of vloeibare boter om te bakken\n\nVi
+ nk af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Avondeten: kip\, broccoli\, aardappelen
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-ma-snack@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270104T210000
+DTEND;TZID=Europe/Amsterdam:20270104T211500
+RRULE:FREQ=WEEKLY;BYDAY=MO
+SUMMARY:Snack: 250 g yoghurt\, 2 mandarijnen
+DESCRIPTION:- 250 g magere yoghurt\n- 2 mandarijnen\n\nVink af in Samen Fit
+ .
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Snack: 250 g yoghurt\, 2 mandarijnen
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-di-ontbijt@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270105T070000
+DTEND;TZID=Europe/Amsterdam:20270105T071500
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Ontbijt: 300 g kwark\, 150 g aardbeien\, 60 g havermout
+DESCRIPTION:- 300 g magere kwark\n- 150 g aardbeien\n- 60 g havermout\n\nVi
+ nk af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ontbijt: 300 g kwark\, 150 g aardbeien\, 60 g havermout
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-di-tussen1@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270105T100000
+DTEND;TZID=Europe/Amsterdam:20270105T101500
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Tussendoor: 1 banaan\, 2 sneetjes brood
+DESCRIPTION:- 1 banaan\n- 2 sneetjes volkorenbrood\, dun besmeerd\n\nVink a
+ f in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tussendoor: 1 banaan\, 2 sneetjes brood
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-di-lunch@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270105T121500
+DTEND;TZID=Europe/Amsterdam:20270105T123000
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Lunch: 4 sneetjes brood\, 8 plakjes kip\, tomaat of komkommer
+DESCRIPTION:- 4 sneetjes volkorenbrood\, dun besmeerd\n- 8 plakjes kipfilet
+ \n- tomaat of komkommer\, zoveel je wilt\n\nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lunch: 4 sneetjes brood\, 8 plakjes kip\, tomaat of komkommer
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-di-tussen2@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270105T153000
+DTEND;TZID=Europe/Amsterdam:20270105T154500
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Tussendoor: 30 g noten\, 1 appel
+DESCRIPTION:- 30 g ongezouten noten\n- 1 appel\n\nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tussendoor: 30 g noten\, 1 appel
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-di-avond@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270105T180000
+DTEND;TZID=Europe/Amsterdam:20270105T181500
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Avondeten: pasta\, kip\, groenten
+DESCRIPTION:- 110 g volkoren pasta (droog gewogen)\n- 175 g kipfilet (rauw 
+ gewogen)\n- 300 g groenten\n- ½ el olie of vloeibare boter om te bakken\n
+ \nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Avondeten: pasta\, kip\, groenten
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-di-snack@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270105T210000
+DTEND;TZID=Europe/Amsterdam:20270105T211500
+RRULE:FREQ=WEEKLY;BYDAY=TU
+SUMMARY:Snack: 250 g yoghurt\, 1 appel
+DESCRIPTION:- 250 g magere yoghurt\n- 1 appel\n\nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Snack: 250 g yoghurt\, 1 appel
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-wo-ontbijt@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261230T070000
+DTEND;TZID=Europe/Amsterdam:20261230T071500
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Ontbijt: 4 sneetjes brood\, 2 eieren
+DESCRIPTION:- 4 sneetjes volkorenbrood\, dun besmeerd\n- 2 eieren\n\nVink a
+ f in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ontbijt: 4 sneetjes brood\, 2 eieren
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-wo-tussen1@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261230T100000
+DTEND;TZID=Europe/Amsterdam:20261230T101500
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Tussendoor: 2 mandarijnen\, 1 snee brood
+DESCRIPTION:- 2 mandarijnen\n- 1 snee volkorenbrood\, dun besmeerd\n\nVink 
+ af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tussendoor: 2 mandarijnen\, 1 snee brood
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-wo-lunch@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261230T121500
+DTEND;TZID=Europe/Amsterdam:20261230T123000
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Lunch: 2 wraps\, kip\, sla
+DESCRIPTION:- 2 volkoren wraps\n- 150 g gebakken kipreepjes (rauw gewogen)\
+ n- sla\, zoveel je wilt\n- ½ el olie of vloeibare boter om te bakken\n\nV
+ ink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lunch: 2 wraps\, kip\, sla
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-wo-tussen2@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261230T153000
+DTEND;TZID=Europe/Amsterdam:20261230T154500
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Tussendoor: 250 g kwark\, 1 banaan
+DESCRIPTION:- 250 g magere kwark\n- 1 banaan\n\nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tussendoor: 250 g kwark\, 1 banaan
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-wo-avond@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261230T180000
+DTEND;TZID=Europe/Amsterdam:20261230T181500
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Avondeten: vis\, sperziebonen\, aardappelen
+DESCRIPTION:- 200 g witvis\, bijvoorbeeld kabeljauw of koolvis\n- 300 g spe
+ rziebonen\n- 450 g aardappelen (rauw gewogen)\n- ½ el olie of vloeibare b
+ oter om te bakken\n\nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Avondeten: vis\, sperziebonen\, aardappelen
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-wo-snack@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261230T210000
+DTEND;TZID=Europe/Amsterdam:20261230T211500
+RRULE:FREQ=WEEKLY;BYDAY=WE
+SUMMARY:Snack: 1 fruit\, 250 g yoghurt
+DESCRIPTION:- 1 stuk fruit naar keuze\n- 250 g magere yoghurt\n\nVink af in
+  Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Snack: 1 fruit\, 250 g yoghurt
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-do-ontbijt@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261231T070000
+DTEND;TZID=Europe/Amsterdam:20261231T071500
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Ontbijt: 350 ml melk\, 80 g havermout\, 1 appel
+DESCRIPTION:- 350 ml halfvolle melk\n- 80 g havermout\n- 1 appel\n\nVink af
+  in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ontbijt: 350 ml melk\, 80 g havermout\, 1 appel
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-do-tussen1@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261231T100000
+DTEND;TZID=Europe/Amsterdam:20261231T101500
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Tussendoor: 250 g kwark\, 1 snee brood
+DESCRIPTION:- 250 g magere kwark\n- 1 snee volkorenbrood\, dun besmeerd\n\n
+ Vink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tussendoor: 250 g kwark\, 1 snee brood
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-do-lunch@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261231T121500
+DTEND;TZID=Europe/Amsterdam:20261231T123000
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Lunch: 4 sneetjes brood\, 3 plakken kaas\, komkommer
+DESCRIPTION:- 4 sneetjes volkorenbrood\, dun besmeerd\n- 3 plakken 30+ kaas
+  (of rookvlees)\n- komkommer\, zoveel je wilt\n\nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lunch: 4 sneetjes brood\, 3 plakken kaas\, komkommer
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-do-tussen2@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261231T153000
+DTEND;TZID=Europe/Amsterdam:20261231T154500
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Tussendoor: 1 banaan
+DESCRIPTION:- 1 banaan\n\nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tussendoor: 1 banaan
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-do-avond@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261231T180000
+DTEND;TZID=Europe/Amsterdam:20261231T181500
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Avondeten: rijst\, kip\, roerbakgroenten
+DESCRIPTION:- 110 g zilvervliesrijst (droog gewogen)\n- 175 g kipfilet (rau
+ w gewogen)\n- 350 g roerbakgroenten\n- ½ el olie of vloeibare boter om te
+  bakken\n\nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Avondeten: rijst\, kip\, roerbakgroenten
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-do-snack@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20261231T210000
+DTEND;TZID=Europe/Amsterdam:20261231T211500
+RRULE:FREQ=WEEKLY;BYDAY=TH
+SUMMARY:Snack: 250 g yoghurt\, 1 fruit
+DESCRIPTION:- 250 g magere yoghurt\n- 1 stuk fruit naar keuze\n\nVink af in
+  Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Snack: 250 g yoghurt\, 1 fruit
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-vr-ontbijt@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270101T070000
+DTEND;TZID=Europe/Amsterdam:20270101T071500
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Ontbijt: 300 g kwark\, 1 banaan\, 60 g havermout
+DESCRIPTION:- 300 g magere kwark\n- 1 banaan\n- 60 g havermout\n\nVink af i
+ n Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ontbijt: 300 g kwark\, 1 banaan\, 60 g havermout
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-vr-tussen1@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270101T100000
+DTEND;TZID=Europe/Amsterdam:20270101T101500
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Tussendoor: 1 appel\, 1 snee brood
+DESCRIPTION:- 1 appel\n- 1 snee volkorenbrood\, dun besmeerd\n\nVink af in 
+ Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tussendoor: 1 appel\, 1 snee brood
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-vr-lunch@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270101T121500
+DTEND;TZID=Europe/Amsterdam:20270101T123000
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Lunch: 4 sneetjes brood\, 3 eieren
+DESCRIPTION:- 4 sneetjes volkorenbrood\, dun besmeerd\n- 3 eieren\n- ¼ el 
+ olie of vloeibare boter om te bakken\n\nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lunch: 4 sneetjes brood\, 3 eieren
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-vr-tussen2@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270101T153000
+DTEND;TZID=Europe/Amsterdam:20270101T154500
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Tussendoor: 30 g noten
+DESCRIPTION:- 30 g ongezouten noten\n\nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tussendoor: 30 g noten
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-vr-avond@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270101T180000
+DTEND;TZID=Europe/Amsterdam:20270101T181500
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Avondeten: gehakt\, bloemkool\, aardappelen
+DESCRIPTION:- 150 g mager rundergehakt\n- 350 g bloemkool\n- 400 g aardappe
+ len (rauw gewogen)\n- ¼ el olie of vloeibare boter om te bakken\n\nVink a
+ f in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Avondeten: gehakt\, bloemkool\, aardappelen
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-vr-snack@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270101T210000
+DTEND;TZID=Europe/Amsterdam:20270101T211500
+RRULE:FREQ=WEEKLY;BYDAY=FR
+SUMMARY:Snack: 250 g yoghurt\, 1 fruit
+DESCRIPTION:- 250 g magere yoghurt\n- 1 stuk fruit naar keuze\n\nVink af in
+  Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Snack: 250 g yoghurt\, 1 fruit
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-za-ontbijt@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270102T090000
+DTEND;TZID=Europe/Amsterdam:20270102T091500
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Ontbijt: 3 sneetjes brood\, 2 eieren
+DESCRIPTION:- 3 sneetjes volkorenbrood\, dun besmeerd\n- 2 eieren\n\nVink a
+ f in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ontbijt: 3 sneetjes brood\, 2 eieren
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-za-tussen1@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270102T110000
+DTEND;TZID=Europe/Amsterdam:20270102T111500
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Tussendoor: 1 fruit\, 1 snee brood
+DESCRIPTION:- 1 stuk fruit naar keuze\n- 1 snee volkorenbrood\, dun besmeer
+ d\n\nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tussendoor: 1 fruit\, 1 snee brood
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-za-lunch@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270102T130000
+DTEND;TZID=Europe/Amsterdam:20270102T131500
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Lunch: 1 soep\, 4 sneetjes brood
+DESCRIPTION:- 1 kom groentesoep (250 ml)\n- 4 sneetjes volkorenbrood\, dun 
+ besmeerd\n\nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lunch: 1 soep\, 4 sneetjes brood
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-za-tussen2@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270102T153000
+DTEND;TZID=Europe/Amsterdam:20270102T154500
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Tussendoor: 250 g kwark\, 1 banaan
+DESCRIPTION:- 250 g magere kwark\n- 1 banaan\n\nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tussendoor: 250 g kwark\, 1 banaan
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-za-avond@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270102T180000
+DTEND;TZID=Europe/Amsterdam:20270102T181500
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Avondeten: 3 wraps\, kip\, sla
+DESCRIPTION:- 3 volkoren wraps\n- 175 g kipfilet (rauw gewogen)\n- sla\, zo
+ veel je wilt\n- 3 el yoghurtsaus\n- ½ el olie of vloeibare boter om te ba
+ kken\n\nVink af in Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Avondeten: 3 wraps\, kip\, sla
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-za-snack@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270102T210000
+DTEND;TZID=Europe/Amsterdam:20270102T211500
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Snack: 2 mandarijnen\, 250 g yoghurt
+DESCRIPTION:- 2 mandarijnen\n- 250 g magere yoghurt\n\nVink af in Samen Fit
+ .
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Snack: 2 mandarijnen\, 250 g yoghurt
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-zo-ontbijt@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270103T090000
+DTEND;TZID=Europe/Amsterdam:20270103T091500
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Ontbijt: kies zelf een menu
+DESCRIPTION:Zondag kies je zelf welk menu van de week je eet. Vink het af i
+ n Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Ontbijt: kies zelf een menu
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-zo-tussen1@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270103T110000
+DTEND;TZID=Europe/Amsterdam:20270103T111500
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Tussendoor: kies zelf een menu
+DESCRIPTION:Zondag kies je zelf welk menu van de week je eet. Vink het af i
+ n Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tussendoor: kies zelf een menu
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-zo-lunch@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270103T130000
+DTEND;TZID=Europe/Amsterdam:20270103T131500
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Lunch: kies zelf een menu
+DESCRIPTION:Zondag kies je zelf welk menu van de week je eet. Vink het af i
+ n Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Lunch: kies zelf een menu
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-zo-tussen2@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270103T153000
+DTEND;TZID=Europe/Amsterdam:20270103T154500
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Tussendoor: kies zelf een menu
+DESCRIPTION:Zondag kies je zelf welk menu van de week je eet. Vink het af i
+ n Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Tussendoor: kies zelf een menu
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-zo-avond@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270103T180000
+DTEND;TZID=Europe/Amsterdam:20270103T181500
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Avondeten: kies zelf een menu
+DESCRIPTION:Zondag kies je zelf welk menu van de week je eet. Vink het af i
+ n Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Avondeten: kies zelf een menu
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-zo-snack@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270103T210000
+DTEND;TZID=Europe/Amsterdam:20270103T211500
+RRULE:FREQ=WEEKLY;BYDAY=SU
+SUMMARY:Snack: kies zelf een menu
+DESCRIPTION:Zondag kies je zelf welk menu van de week je eet. Vink het af i
+ n Samen Fit.
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Snack: kies zelf een menu
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:samenfit-tim-wegen@samenfit
+DTSTAMP:20261230T000000Z
+DTSTART;TZID=Europe/Amsterdam:20270102T084500
+DTEND;TZID=Europe/Amsterdam:20270102T085500
+RRULE:FREQ=WEEKLY;BYDAY=SA
+SUMMARY:Even wegen en invullen in Samen Fit
+URL:https://yys85whm6p-boop.github.io/samen-fit/
+TRANSP:TRANSPARENT
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Even wegen
+TRIGGER:PT0M
+END:VALARM
+END:VEVENT
+END:VCALENDAR
