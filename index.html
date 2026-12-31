@@ -890,13 +890,17 @@ document.addEventListener("click", (e) => {
       break;
     }
     case "sleutelbewaar": {
-      const waarde = String(($("#sleutel") || {}).value || "").trim();
-      if (!/^[A-Za-z0-9_\-]{30,}$/.test(waarde)) { sleutelMelding = "Dit lijkt geen sleutel. Kopieer hem opnieuw bij Google en plak hem hier."; teken(); return; }
+      // Spaties en enters die mee geplakt zijn eruit. Nieuwe Google-sleutels bevatten een punt, oude beginnen met AIza.
+      const waarde = String(($("#sleutel") || {}).value || "").replace(/\s+/g, "");
+      if (!/^[A-Za-z0-9._\-]{20,200}$/.test(waarde)) { sleutelMelding = "Dit lijkt geen sleutel. Kopieer hem opnieuw bij Google en plak hem hier."; teken(); return; }
       sleutelMelding = ""; sleutelBezig = true; teken();
       fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", { headers: { "x-goog-api-key": waarde }, cache: "no-store" })
-        .then((res) => {
-          if (res.ok) { localStorage.setItem(SLEUTEL_OPSLAG, waarde); sleutelMelding = "Getest en bewaard. Je kunt nu foto's maken."; }
-          else sleutelMelding = "Google kent deze sleutel niet. Kopieer hem opnieuw en probeer het nog eens.";
+        .then(async (res) => {
+          if (res.ok) { localStorage.setItem(SLEUTEL_OPSLAG, waarde); sleutelMelding = "Getest en bewaard. Je kunt nu foto's maken."; return; }
+          let uitleg = "";
+          try { const j = await res.json(); uitleg = (j && j.error && j.error.message) || ""; } catch (e) { /* niets */ }
+          sleutelMelding = "Google accepteert deze sleutel niet (code " + res.status + "). Kopieer hem opnieuw en probeer het nog eens." +
+            (uitleg ? " Google zegt: " + uitleg.slice(0, 160) : "");
         })
         .catch(() => { sleutelMelding = "Testen lukte niet. Heb je internet? Probeer het zo nog eens."; })
         .finally(() => { sleutelBezig = false; teken(); });
