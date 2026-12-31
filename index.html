@@ -168,10 +168,39 @@
   nav button.aan { color: var(--accent); }
   nav button.aan .i { filter: none; opacity: 1; }
   .verborgen { display: none !important; }
+
+  /* Foto van je eten */
+  .fotoknop { width: 100%; height: 54px; margin-bottom: 12px; font-size: 17px; cursor: pointer; }
+    .foto-kaart { display: grid; gap: 12px; }
+  .foto-kaart .groot { width: 100%; max-height: 260px; object-fit: cover; border-radius: 12px; display: block; background: var(--lijn); }
+  .foto-kop { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+  .foto-kop b { font-size: 18px; }
+  .foto-item { display: grid; grid-template-columns: 1fr auto; gap: 12px; padding: 8px 0; border-top: 1px solid var(--lijn); }
+  .foto-item:first-child { border-top: 0; padding-top: 0; }
+  .foto-item .kc { font-variant-numeric: tabular-nums; color: var(--zacht); text-align: right; white-space: nowrap; }
+  .stepper { display: grid; grid-template-columns: 54px 1fr 54px; gap: 8px; align-items: center; }
+  .stepper button { height: 48px; border-radius: 12px; background: var(--accent-licht); color: var(--accent); font-size: 18px; font-weight: 700; }
+  .stepper input { height: 48px; border: 1px solid var(--lijn); border-radius: 12px; text-align: center; font-size: 20px; font-weight: 700; font-variant-numeric: tabular-nums; width: 100%; background: #fff; }
+  .momentkeus { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .momentkeus button { height: 56px; border-radius: 12px; border: 1px solid var(--lijn); background: #fff; font-size: 15px; font-weight: 600; line-height: 1.2; }
+  .momentkeus button span { display: block; font-weight: 500; color: var(--zacht); font-size: 13px; font-variant-numeric: tabular-nums; }
+  .momentkeus.vijf { grid-template-columns: repeat(6, 1fr); }
+  .momentkeus.vijf button { grid-column: span 2; }
+  .momentkeus.vijf button:nth-child(n+4) { grid-column: span 3; }
+  .momentkeus button.aan { background: var(--accent); border-color: var(--accent); color: #fff; }
+  .momentkeus button.aan span { color: #fff; opacity: .85; }
+  .laden { display: flex; align-items: center; gap: 12px; color: var(--zacht); }
+  .draai { width: 26px; height: 26px; border-radius: 13px; border: 3px solid var(--lijn); border-top-color: var(--accent); animation: draai .8s linear infinite; flex: none; }
+  @keyframes draai { to { transform: rotate(360deg); } }
+  .foutmelding { color: var(--oranje); font-weight: 600; }
+  .duimpjes { display: flex; gap: 6px; grid-column: 2; margin: -4px 0 10px; }
+  .duimpjes img { width: 56px; height: 56px; object-fit: cover; border-radius: 10px; border: 1px solid var(--lijn); }
+  .label-klein { font-size: 15px; color: var(--zacht); }
 </style>
 </head>
 <body>
 <main id="app"></main>
+<input type="file" accept="image/*" id="foto-invoer" hidden>
 <nav id="nav" class="verborgen">
   <div class="tabs">
     <button data-tab="vandaag"><span class="i">🍽️</span>Vandaag</button>
@@ -189,6 +218,9 @@ const DAGCODES = ["zo", "ma", "di", "wo", "do", "vr", "za"];
 const DAGNAMEN = { ma: "maandag", di: "dinsdag", wo: "woensdag", do: "donderdag", vr: "vrijdag", za: "zaterdag", zo: "zondag" };
 const MAANDEN = ["januari","februari","maart","april","mei","juni","juli","augustus","september","oktober","november","december"];
 const OPSLAG = "samenfit-v1";
+const SLEUTEL_OPSLAG = "samenfit-gemini-sleutel";   // eigen Gemini-sleutel, alleen op deze telefoon
+const FOTO_MODELLEN = ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.5-flash"];
+const FOTO_DAGEN_BEWAREN = 14;                      // kleine fotootjes daarna weg, scheelt opslag
 
 let D = null;                         // data.json
 let S = laad();                       // opgeslagen stand
@@ -198,11 +230,31 @@ let weekOffset = 0;
 let openForm = null;                  // moment-id van open "iets anders"-formulier
 let formKcal = null;
 let boodAlles = true;
+let foto = null;                      // lopende foto: {stap, groot, duim, items, kcal, moment, fout, opmerking, zekerheid}
+let sleutelMelding = "";
+let fotoNr = 0;                       // elke nieuwe foto of annulering hoogt dit op; oude antwoorden tellen dan niet meer
+let sleutelBezig = false;
 
 function laad() {
   try { return JSON.parse(localStorage.getItem(OPSLAG)) || {}; } catch (e) { return {}; }
 }
-function bewaar() { localStorage.setItem(OPSLAG, JSON.stringify(S)); }
+function bewaar() {
+  try { localStorage.setItem(OPSLAG, JSON.stringify(S)); }
+  catch (e) {
+    // Opslag vol: eerst oude fotootjes weg, dan alle fotootjes behalve vandaag
+    snoeiFotos(FOTO_DAGEN_BEWAREN); snoeiFotos(0);
+    try { localStorage.setItem(OPSLAG, JSON.stringify(S)); }
+    catch (e2) { alert("De opslag op je telefoon is vol. Wat je net deed is misschien niet bewaard."); }
+  }
+}
+/* Fotootjes ouder dan `dagen` weghalen (de kcal en tekst blijven staan) */
+function snoeiFotos(dagen) {
+  const grens = datumKey(plusDagen(vandaag(), -dagen));
+  for (const wie of Object.keys(S.dagen || {}))
+    for (const [key, st] of Object.entries(S.dagen[wie]))
+      if (key < grens || (dagen === 0 && key !== datumKey(vandaag())))
+        for (const m of Object.values(st.maal || {})) delete m.fotos;
+}
 
 /* ============ Hulp ============ */
 const $ = (s) => document.querySelector(s);
@@ -334,12 +386,15 @@ function vandaagScherm() {
       <div class="meter-tekst ${over ? "over" : ""}">${over ? "Je zit " + getal(gegeten - doel) + " kcal boven je doel. Geeft niks, morgen weer." : "Nog " + getal(doel - gegeten) + " kcal over vandaag"}</div>
     </div>`;
 
-  // Zondag: dag kiezen
+  // Zondag: dag kiezen (boven de fotoknop, die pas verschijnt als er een menu is)
   if (dagcode(d) === "zo") {
     const knoppen = ["ma", "di", "wo", "do", "vr", "za"].map((c) => `<button data-actie="zondag" data-dag="${c}" class="${st.zondag === c ? "aan" : ""}">${c}</button>`).join("");
     html += `<div class="kaart"><b>Zondag kies je zelf</b>
       <div class="sub">Welk menu van de week eet je vandaag?</div><div class="dagkeus">${knoppen}</div></div>`;
   }
+
+  // Foto van je eten
+  html += fotoBlok(d, st, tijden);
 
   // Melding: eerstvolgende moment dat al voorbij is en nog niet afgevinkt
   let nuMoment = null;
@@ -373,7 +428,8 @@ function vandaagScherm() {
       if (s && s.status === "ok") {
         html += `<div class="status"><span>✓ Gegeten om ${s.tijd}</span><button data-actie="wis" data-moment="${m.id}">Ongedaan</button></div>`;
       } else if (s && s.status === "anders") {
-        html += `<div class="status"><span>Iets anders: ${esc(s.tekst || "-")}${s.kcal ? " (ongeveer " + getal(s.kcal) + " kcal)" : ""}</span><button data-actie="wis" data-moment="${m.id}">Ongedaan</button></div>`;
+        if (s.fotos && s.fotos.length) html += `<div class="duimpjes">${s.fotos.map((f) => `<img src="${f}" alt="Foto van je eten">`).join("")}</div>`;
+        html += `<div class="status"><span>${s.foto ? "📷 " : "Iets anders: "}${esc(s.tekst || "-")}${s.kcal ? " (ongeveer " + getal(s.kcal) + " kcal)" : ""}</span><button data-actie="wis" data-moment="${m.id}">Ongedaan</button></div>`;
       } else if (openForm === m.id) {
         const keuzes = [100, 200, 300, 400, 500, 600, 800, 1000];
         html += `<div class="form">
@@ -415,6 +471,207 @@ function vandaagScherm() {
     <div class="glazen">${Array.from({ length: 8 }, (_, i) => `<button class="glas ${i < st.water ? "aan" : ""}" data-actie="water" data-n="${i + 1}" aria-label="${i + 1} glazen">💧</button>`).join("")}</div></div>`;
   return html;
 }
+
+/* ============ Foto van je eten ============ */
+function heeftSleutel() { return !!localStorage.getItem(SLEUTEL_OPSLAG); }
+function minuten(t) { const [u, m] = t.split(":").map(Number); return u * 60 + m; }
+
+/* Kcal volgens het schema voor een moment (met de momenten die erbij horen) */
+function schemaKcal(d, id) {
+  const code = menuCode(d), pi = persoonIndex(S.persoon);
+  if (!code) return 0;
+  return metSamen(d, id).reduce((t, x) => { const maal = D.dagen[code].find((m) => m.moment === x); return t + (maal ? kcalMaal(maal, pi) : 0); }, 0);
+}
+/* Kies het eetmoment dat het dichtst bij nu ligt; liefst een dat nog leeg is */
+function kiesMoment(d, st, tijden) {
+  const samen = samenVoor(d), nu = new Date(), nuMin = nu.getHours() * 60 + nu.getMinutes();
+  const kandidaten = D.momenten.filter((m) => !samen[m.id]);
+  const leeg = kandidaten.filter((m) => !st.maal[m.id]);
+  const lijst = leeg.length ? leeg : kandidaten;
+  if (dagOffset !== 0) return lijst[0].id;
+  return lijst.reduce((best, m) => Math.abs(minuten(tijden[m.id]) - nuMin) < Math.abs(minuten(tijden[best.id]) - nuMin) ? m : best).id;
+}
+
+function fotoBlok(d, st, tijden) {
+  if (!foto && !menuCode(d)) return "";        // zondag: eerst een menu kiezen, anders zie je de foto nergens terug
+  if (!foto) {
+    if (!heeftSleutel()) return `<button class="knop hoofd fotoknop" data-actie="geensleutel">📷 Foto van je eten</button>`;
+    return `<label class="knop hoofd fotoknop" for="foto-invoer">📷 Foto van je eten</label>`;
+  }
+  if (foto.stap === "sleutel") {
+    return `<div class="kaart foto-kaart">
+        <div class="foto-kop"><b>Eerst je sleutel invullen</b></div>
+        <p>Om je eten op een foto te herkennen heeft de app een gratis sleutel van Google nodig. Dat doe je één keer, bij <strong>Meer</strong>.</p>
+        <div class="knoppen" style="grid-column:auto;display:grid;grid-template-columns:1fr 1fr;gap:8px">
+          <button class="knop tweede" data-actie="fotoweg">Later</button>
+          <button class="knop hoofd" data-actie="naarmeer">Naar Meer</button>
+        </div></div>`;
+  }
+  let html = `<div class="kaart foto-kaart">`;
+  if (foto.groot) html += `<img class="groot" src="${foto.groot}" alt="Je foto">`;
+  if (foto.stap === "bezig") {
+    html += `<div class="laden"><span class="draai"></span><span>Even kijken wat je eet...</span></div>
+      <button class="knop tweede" data-actie="fotoweg">Annuleren</button>`;
+  } else if (foto.stap === "fout") {
+    html += `<p class="foutmelding">${esc(foto.fout)}</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button class="knop tweede" data-actie="fotoweg">Sluiten</button>
+        <label class="knop hoofd" style="cursor:pointer" for="foto-invoer">Andere foto</label>
+      </div>`;
+  } else if (foto.stap === "klaar") {
+    const samen = samenVoor(d);
+    const momenten = D.momenten.filter((m) => !samen[m.id]);
+    const bestaand = st.maal[foto.moment];
+    html += `<div class="foto-kop"><b>Dit zie ik</b><span class="sub">${foto.zekerheid === "laag" ? "Een ruwe schatting" : foto.zekerheid === "hoog" ? "Vrij zeker" : "Een schatting"}</span></div>
+      <div>${foto.items.map((it) => `<div class="foto-item"><span>${esc(it.naam)}<br><span class="sub">${esc(it.portie)}</span></span><span class="kc">${getal(it.kcal)} kcal</span></div>`).join("")}</div>
+      ${foto.opmerking ? `<p class="sub">${esc(foto.opmerking)}</p>` : ""}
+      <div class="label-klein">Hoeveel kcal? Klopt het niet, pas het aan.</div>
+      <div class="stepper">
+        <button data-actie="fotokcal" data-stap="-50" aria-label="50 kcal minder">−</button>
+        <input id="foto-kcal" type="number" inputmode="numeric" min="0" max="5000" value="${Math.round(foto.kcal)}">
+        <button data-actie="fotokcal" data-stap="50" aria-label="50 kcal meer">+</button>
+      </div>
+      <div class="label-klein">Bij welk eetmoment hoort het?</div>
+      <div class="momentkeus ${momenten.length === 5 ? "vijf" : ""}">${momenten.map((m) => `<button data-actie="fotomoment" data-moment="${m.id}" class="${foto.moment === m.id ? "aan" : ""}">${m.naam}<span>${tijden[m.id]}</span></button>`).join("")}</div>
+      ${bestaand ? `<p class="sub">Bij dit moment staat al iets. Deze foto komt erbij.</p>` : ""}
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">
+        <button class="knop tweede" data-actie="fotoweg">Annuleren</button>
+        <button class="knop hoofd" data-actie="fotobewaar">Bewaren</button>
+      </div>`;
+  }
+  return html + `</div>`;
+}
+
+/* Foto één keer inlezen en verkleinen: groot (1024 px) voor Gemini, klein (160 px) om te bewaren */
+function verklein(bestand) {
+  return new Promise((ok, fout) => {
+    const url = URL.createObjectURL(bestand), img = new Image();
+    img.onload = () => {
+      const maak = (bron, bw, bh, maxZijde, kwaliteit) => {
+        const schaal = Math.min(1, maxZijde / Math.max(bw, bh));
+        const c = document.createElement("canvas");
+        c.width = Math.max(1, Math.round(bw * schaal)); c.height = Math.max(1, Math.round(bh * schaal));
+        c.getContext("2d").drawImage(bron, 0, 0, c.width, c.height);
+        return c;
+      };
+      try {
+        const g = maak(img, img.naturalWidth, img.naturalHeight, 1024);
+        URL.revokeObjectURL(url);
+        const d = maak(g, g.width, g.height, 160);
+        ok({ groot: g.toDataURL("image/jpeg", 0.8), duim: d.toDataURL("image/jpeg", 0.7) });
+        g.width = g.height = d.width = d.height = 0;   // geheugen meteen vrijgeven (iOS)
+      } catch (e) { URL.revokeObjectURL(url); fout(new Error("beeld")); }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); fout(new Error("beeld")); };
+    img.src = url;
+  });
+}
+class FotoFout extends Error {}
+
+const FOTO_SCHEMA = {
+  type: "OBJECT",
+  properties: {
+    isEten: { type: "BOOLEAN" },
+    items: { type: "ARRAY", items: { type: "OBJECT", properties: { naam: { type: "STRING" }, portie: { type: "STRING" }, kcal: { type: "INTEGER" } }, required: ["naam", "portie", "kcal"] } },
+    totaalKcal: { type: "INTEGER" },
+    zekerheid: { type: "STRING", enum: ["hoog", "middel", "laag"] },
+    opmerking: { type: "STRING" }
+  },
+  required: ["isEten", "items", "totaalKcal", "zekerheid", "opmerking"]
+};
+const FOTO_PROMPT = "Je bent een voedingsassistent in Nederland. Bekijk de foto van wat iemand eet of drinkt. " +
+  "Noem elk onderdeel apart, in goed en kort Nederlands (bijvoorbeeld 'Volkorenbrood', 'Gekookt ei', 'Magere kwark'). " +
+  "Schat per onderdeel de portie in gram, milliliter of stuks en de kcal. Gebruik gewone Nederlandse porties. " +
+  "Staat er een verpakking of etiket met kcal in beeld, gebruik dat. " +
+  "Reken alleen wat één persoon eet. Staat er een schaal, plank of pan voor meer mensen, schat dan één gewone portie en zeg dat in de opmerking. " +
+  "Tel alles op tot totaalKcal. Zet zekerheid alleen op hoog als je het eten en de hoeveelheid duidelijk ziet. " +
+  "Schat eerlijk: liever iets te hoog dan te laag. Denk aan boter, olie en saus die je niet goed ziet. " +
+  "Is er geen eten of drinken te zien, zet isEten op false, items leeg en totaalKcal op 0. " +
+  "opmerking: één korte zin in het Nederlands. Heb je één portie uit een schaal, plank of pan geschat, zeg dat dan. Anders mag je een korte tip geven of het leeg laten.";
+
+async function herken(groot) {
+  const sleutel = localStorage.getItem(SLEUTEL_OPSLAG);
+  const body = JSON.stringify({
+    contents: [{ parts: [{ text: FOTO_PROMPT }, { inline_data: { mime_type: "image/jpeg", data: groot.split(",")[1] } }] }],
+    generationConfig: { responseMimeType: "application/json", responseSchema: FOTO_SCHEMA, temperature: 0 }
+  });
+  let laatste = "Het lukte nu niet om je foto te bekijken. Probeer het zo nog eens.";
+  for (const model of FOTO_MODELLEN) {
+    const stop = new AbortController(), klok = setTimeout(() => stop.abort(), 45000);
+    let res;
+    try {
+      res = await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`,
+        { method: "POST", headers: { "Content-Type": "application/json", "x-goog-api-key": sleutel }, body, signal: stop.signal });
+    } catch (e) {
+      clearTimeout(klok);
+      if (!navigator.onLine) throw new FotoFout("Je hebt nu geen internet. Probeer het straks nog eens.");
+      laatste = e && e.name === "AbortError" ? "Het duurde te lang. Probeer het zo nog eens." : "Ik kon Google nu niet bereiken. Probeer het zo nog eens.";
+      continue;
+    }
+    clearTimeout(klok);
+    if (res.ok) {
+      let j;
+      try { j = await res.json(); } catch (e) { continue; }
+      const tekst = j && j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts && j.candidates[0].content.parts[0] && j.candidates[0].content.parts[0].text;
+      if (!tekst) continue;
+      try { return JSON.parse(tekst); } catch (e) { continue; }
+    }
+    if (res.status === 400 || res.status === 401 || res.status === 403) {
+      let t = "";
+      try { t = await res.text(); } catch (e) { /* niets */ }
+      if (/API key|API_KEY|PERMISSION_DENIED|permission/i.test(t)) throw new FotoFout("Je sleutel werkt niet. Kijk bij Meer of je hem goed hebt geplakt.");
+      continue;
+    }
+    if (res.status === 429) {
+      let t = "";
+      try { t = await res.text(); } catch (e) { /* niets */ }
+      laatste = /PerDay|per day/i.test(t) ? "Je hebt vandaag het maximum aantal foto's bereikt. Morgen kan het weer." : "Je hebt even te veel foto's gestuurd. Wacht een minuut en probeer het opnieuw.";
+      continue;
+    }
+    // 5xx of iets anders: volgend model proberen
+  }
+  throw new FotoFout(laatste);
+}
+
+async function nieuweFoto(bestand) {
+  if (!bestand) return;
+  const nr = ++fotoNr;
+  foto = { stap: "bezig" }; teken();
+  try {
+    const { groot, duim } = await verklein(bestand);
+    if (nr !== fotoNr) return;
+    foto = { stap: "bezig", groot, duim }; teken();
+    const uit = await herken(groot);
+    if (nr !== fotoNr) return;                   // intussen geannuleerd of een nieuwe foto gekozen
+    if (!uit || !uit.isEten || !Array.isArray(uit.items) || !uit.items.length) {
+      foto = { ...foto, stap: "fout", fout: "Ik zie geen eten op deze foto. Probeer een foto van je bord, van bovenaf." };
+    } else {
+      const d = plusDagen(vandaag(), dagOffset), st = dagStand(datumKey(d));
+      const items = uit.items.map((it) => ({ naam: String(it.naam || "Onbekend").replace(/^./, (c) => c.toUpperCase()), portie: String(it.portie || ""), kcal: Math.max(0, Math.round(Number(it.kcal) || 0)) }));
+      const totaal = items.reduce((t, it) => t + it.kcal, 0) || Math.max(0, Math.round(Number(uit.totaalKcal) || 0));
+      foto = { ...foto, stap: "klaar", items, kcal: totaal, zekerheid: uit.zekerheid, opmerking: String(uit.opmerking || "").trim(),
+               moment: kiesMoment(d, st, tijdenVoor(d)) };
+    }
+  } catch (e) {
+    if (nr !== fotoNr) return;
+    foto = { ...(foto || {}), stap: "fout", fout: e instanceof FotoFout ? e.message : e && e.message === "beeld" ? "Deze foto kan ik niet openen. Probeer een andere." : "Het lukte nu niet om je foto te bekijken. Probeer het zo nog eens." };
+  }
+  teken();
+}
+
+/* De bestandskiezer staat vast buiten #app, zodat opnieuw tekenen hem niet weggooit terwijl hij open is */
+$("#foto-invoer").addEventListener("change", (e) => {
+  const bestand = e.target.files && e.target.files[0];
+  e.target.value = "";                          // zo kun je dezelfde foto nog eens kiezen
+  nieuweFoto(bestand);
+});
+/* Getypte kcal meteen bewaren, zodat ander tikwerk hem niet terugzet */
+document.addEventListener("input", (e) => {
+  if (e.target && e.target.id === "foto-kcal" && foto) {
+    const v = parseInt(e.target.value, 10);
+    foto.kcal = isNaN(v) ? foto.kcal : Math.max(0, Math.min(5000, v));
+  }
+});
 
 function weekScherm() {
   const maandag = plusDagen(maandagVan(vandaag()), weekOffset * 7), p = P();
@@ -539,6 +796,24 @@ function meerScherm() {
   }
   html += `</div>`;
 
+  // Sleutel voor foto's
+  html += `<h2>Foto's van je eten</h2><div class="kaart">`;
+  if (heeftSleutel()) {
+    html += `<p>✓ Je sleutel staat erin. Maak bij <strong>Vandaag</strong> een foto van je eten, dan schat de app hoeveel kcal het is.</p>
+      ${sleutelMelding ? `<p class="sub" style="margin-top:8px">${esc(sleutelMelding)}</p>` : ""}
+      <button class="knop tweede" style="width:100%;margin-top:10px" data-actie="sleutelweg">Sleutel weghalen</button>`;
+  } else {
+    html += `<p>Maak een foto van je eten en de app schat hoeveel kcal het is. Daarvoor is een gratis sleutel van Google nodig. Dat doe je één keer.</p>
+      <div class="stap"><b>1</b><span>Tik op de knop hieronder en log in met je Google-account.</span></div>
+      <div class="stap"><b>2</b><span>Tik op <i>Create API key</i> (API-sleutel maken) en kopieer de sleutel.</span></div>
+      <div class="stap"><b>3</b><span>Kom terug, plak hem hieronder en tik op <i>Bewaren</i>.</span></div>
+      <a class="knop tweede" style="margin:4px 0 10px" href="https://aistudio.google.com/apikey" target="_blank" rel="noopener">Sleutel maken bij Google</a>
+      <div class="veld"><input id="sleutel" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Plak hier je sleutel"><button class="knop hoofd" style="padding:0 18px" data-actie="sleutelbewaar">Bewaren</button></div>
+      ${sleutelBezig ? `<div class="laden" style="margin-top:10px"><span class="draai"></span><span>Even testen...</span></div>` : ""}
+      ${sleutelMelding ? `<p class="foutmelding" style="margin-top:8px">${esc(sleutelMelding)}</p>` : ""}`;
+  }
+  html += `<p class="sub" style="margin-top:10px">Je sleutel blijft in deze app, op deze telefoon. Je foto gaat naar Google om te bekijken. Google bewaart hem korte tijd om misbruik tegen te gaan en gebruikt hem in Nederland niet om zijn AI te trainen. Fotografeer toch alleen je eten.</p></div>`;
+
   // Meldingen
   html += `<h2>Meldingen op je iPhone</h2><div class="kaart">
       <p>Je krijgt een melding op elk eetmoment, met wat je dan eet. Dat gaat via je agenda, zodat het altijd werkt, ook als deze app dicht is.</p>
@@ -572,7 +847,7 @@ function meerScherm() {
 /* ============ Acties ============ */
 document.addEventListener("click", (e) => {
   const tabKnop = e.target.closest("nav button");
-  if (tabKnop) { tab = tabKnop.dataset.tab; dagOffset = 0; weekOffset = 0; openForm = null; teken(); window.scrollTo(0, 0); return; }
+  if (tabKnop) { tab = tabKnop.dataset.tab; dagOffset = 0; weekOffset = 0; openForm = null; foto = null; fotoNr++; sleutelMelding = ""; teken(); window.scrollTo(0, 0); return; }
   const el = e.target.closest("[data-actie]");
   if (!el) return;
   const a = el.dataset.actie, d = plusDagen(vandaag(), dagOffset), key = datumKey(d);
@@ -580,7 +855,54 @@ document.addEventListener("click", (e) => {
   switch (a) {
     case "kies": S.persoon = el.dataset.wie; tab = "vandaag"; break;
     case "wissel": S.persoon = null; break;
-    case "dag": dagOffset += Number(el.dataset.stap); openForm = null; break;
+    case "dag": dagOffset += Number(el.dataset.stap); openForm = null; foto = null; fotoNr++; break;
+    case "geensleutel": foto = { stap: "sleutel" }; break;
+    case "naarmeer": foto = null; fotoNr++; tab = "meer"; dagOffset = 0; teken(); window.scrollTo(0, 0); return;
+    case "fotoweg": foto = null; fotoNr++; break;
+    case "fotomoment": {
+      if (!foto) return;
+      foto.moment = el.dataset.moment; teken(); return;
+    }
+    case "fotokcal": {
+      if (!foto) return;
+      foto.kcal = Math.max(0, Math.min(5000, Math.round(foto.kcal) + Number(el.dataset.stap)));
+      teken(); return;
+    }
+    case "fotobewaar": {
+      if (!foto || foto.stap !== "klaar") return;
+      const invoer = $("#foto-kcal"), v = parseInt(invoer && invoer.value, 10);
+      const kcal = isNaN(v) ? Math.round(foto.kcal) : Math.max(0, Math.min(5000, v));   // leeg veld = de schatting
+      const st = dagStand(key), mom = foto.moment, oud = st.maal[mom];
+      const klein = (t) => t.charAt(0).toLowerCase() + t.slice(1);
+      const tekst = foto.items.map((it, i) => i ? klein(it.naam) : it.naam).join(", ");
+      const nieuw = { status: "anders", foto: true, tekst, kcal, tijd, fotos: foto.duim ? [foto.duim] : [] };
+      if (oud) { nieuw.vorige = { ...oud }; delete nieuw.vorige.fotos; delete nieuw.vorige.vorige; nieuw.vorigeFotos = (oud.fotos || []).length; }
+      if (oud && oud.status === "ok") { nieuw.kcal = Math.round(schemaKcal(d, mom)) + kcal; nieuw.tekst = "Volgens schema, plus " + klein(tekst); }
+      else if (oud && oud.status === "anders") {
+        nieuw.kcal = (Number(oud.kcal) || 0) + kcal;
+        nieuw.tekst = oud.tekst ? oud.tekst + ", plus " + klein(tekst) : tekst;
+        nieuw.fotos = (oud.fotos || []).concat(nieuw.fotos).slice(-4);
+      }
+      st.maal[mom] = nieuw;
+      for (const id of metSamen(d, mom).slice(1)) st.maal[id] = { status: "anders", tekst: "", kcal: 0, tijd };
+      foto = null;
+      snoeiFotos(FOTO_DAGEN_BEWAREN);
+      break;
+    }
+    case "sleutelbewaar": {
+      const waarde = String(($("#sleutel") || {}).value || "").trim();
+      if (!/^[A-Za-z0-9_\-]{30,}$/.test(waarde)) { sleutelMelding = "Dit lijkt geen sleutel. Kopieer hem opnieuw bij Google en plak hem hier."; teken(); return; }
+      sleutelMelding = ""; sleutelBezig = true; teken();
+      fetch("https://generativelanguage.googleapis.com/v1beta/models?pageSize=1", { headers: { "x-goog-api-key": waarde }, cache: "no-store" })
+        .then((res) => {
+          if (res.ok) { localStorage.setItem(SLEUTEL_OPSLAG, waarde); sleutelMelding = "Getest en bewaard. Je kunt nu foto's maken."; }
+          else sleutelMelding = "Google kent deze sleutel niet. Kopieer hem opnieuw en probeer het nog eens.";
+        })
+        .catch(() => { sleutelMelding = "Testen lukte niet. Heb je internet? Probeer het zo nog eens."; })
+        .finally(() => { sleutelBezig = false; teken(); });
+      return;
+    }
+    case "sleutelweg": localStorage.removeItem(SLEUTEL_OPSLAG); sleutelMelding = ""; break;
     case "week": weekOffset += Number(el.dataset.stap); break;
     case "zondag": dagStand(key).zondag = el.dataset.dag; break;
     case "gegeten": for (const id of metSamen(d, el.dataset.moment)) dagStand(key).maal[id] = { status: "ok", tijd }; break;
@@ -597,7 +919,15 @@ document.addEventListener("click", (e) => {
       for (const id of metSamen(d, el.dataset.moment).slice(1)) dagStand(key).maal[id] = { status: "anders", tekst: "", kcal: 0, tijd };
       openForm = null; break;
     }
-    case "wis": for (const id of metSamen(d, el.dataset.moment)) delete dagStand(key).maal[id]; break;
+    case "wis": {
+      const st = dagStand(key), s = st.maal[el.dataset.moment];
+      if (s && s.vorige) {                          // laatste foto terugdraaien, wat er eerder stond blijft
+        const terug = s.vorige;
+        if (s.vorigeFotos && s.fotos) terug.fotos = s.fotos.slice(0, s.vorigeFotos);
+        st.maal[el.dataset.moment] = terug;
+      } else for (const id of metSamen(d, el.dataset.moment)) delete st.maal[id];
+      break;
+    }
     case "sport": { const st = dagStand(key); st.sport[el.dataset.id] = !st.sport[el.dataset.id]; break; }
     case "water": { const st = dagStand(key), n = Number(el.dataset.n); st.water = st.water === n ? n - 1 : n; break; }
     case "boodwie": boodAlles = el.dataset.alles === "1"; break;
@@ -615,8 +945,8 @@ document.addEventListener("click", (e) => {
 });
 
 /* Elke minuut verversen, zodat de melding in de app op tijd verschijnt */
-setInterval(() => { if (tab === "vandaag" && !openForm) teken(); }, 60000);
-document.addEventListener("visibilitychange", () => { if (!document.hidden && !openForm) teken(); });
+setInterval(() => { if (tab === "vandaag" && !openForm && !foto) teken(); }, 60000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && !openForm && !foto) teken(); });
 
 fetch("data.json", { cache: "no-cache" }).then((r) => r.json()).then((j) => {
   D = j;
